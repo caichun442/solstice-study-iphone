@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Solstice Study — Design & Atmosphere Tokens
+   Dynamically updated at runtime by ThemeEngine (Scene × Season × TimeOfDay)
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Geometry & Motion */
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --theme-transition: 0.65s var(--ease-smooth);
+
+  /* Atmosphere defaults (Winter Night · Cozy Study) */
+  --glass-bg: rgba(18, 22, 34, 0.56);
+  --glass-bg-strong: rgba(22, 27, 42, 0.78);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 240, 220, 0.16);
+  --glass-border-strong: rgba(255, 240, 220, 0.28);
+  --glass-specular: rgba(255, 232, 200, 0.24);
+  --glass-blur: 22px;
+  --glass-shadow: 0 22px 54px -14px rgba(4, 7, 16, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --grain-opacity: 0.11;
+
+  --text-primary: #f6f3ec;
+  --text-secondary: rgba(240, 235, 224, 0.8);
+  --text-muted: rgba(220, 214, 204, 0.56);
+
+  --accent: #f3b56c;
+  --accent-contrast: #1a1410;
+  --accent-soft: rgba(243, 181, 108, 0.18);
+  --accent-glow: rgba(243, 181, 108, 0.42);
+
+  /* Environment-Paired AI Chat Box Tokens */
+  --chat-bg: rgba(16, 20, 32, 0.58);
+  --chat-header-bg: linear-gradient(135deg, rgba(243, 181, 108, 0.16), rgba(92, 118, 178, 0.10));
+  --chat-user-bg: rgba(243, 181, 108, 0.20);
+  --chat-user-border: rgba(243, 181, 108, 0.36);
+  --chat-ai-bg: rgba(255, 255, 255, 0.07);
+  --chat-ai-border: rgba(255, 244, 228, 0.13);
+  --chat-input-bg: rgba(10, 14, 24, 0.46);
+  --chat-code-bg: rgba(8, 10, 18, 0.62);
+
+  /* Pointer-tracked light coordinates (updated by Workspace) */
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+
+  /* Dynamic visual viewport metrics (synced by Workspace on iOS keyboard/URL bar changes) */
+  --vvh: 100dvh;
+  --vv-top: 0px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: #0d111d;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input, textarea, select, .dict-result, .ai-messages, .vocab-vault-list {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border-strong);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
