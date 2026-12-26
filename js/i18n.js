@@ -155,6 +155,17 @@
 
   const CHANGELOG = [
     {
+      version: 'v1.3.10',
+      date: '2026-12-26',
+      tag: 'Bug Fix',
+      title: 'iPhone Touch Hit-Test & Canvas Coordinate Offset Fix',
+      items: [
+        'Removed position: fixed from mobile html/body so iOS standalone PWA no longer shifts touch coordinates upward relative to the rendered scene.',
+        'Mapped all WorldEngine and Pet pointer events through canvas.getBoundingClientRect(), synced canvas backing buffers via ResizeObserver + visualViewport + pageshow, and added touch-friendly hit padding for scene props (cat, lamp, mug, plant).',
+        'Aligned Study Pet floor positioning to the bottom dock in canvas space so grounded pets always perch cleanly above the dock.'
+      ]
+    },
+    {
       version: 'v1.3.9',
       date: '2026-12-26',
       tag: 'Feature',

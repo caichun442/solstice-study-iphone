@@ -409,8 +409,12 @@
     let lastOrientation = global.innerWidth > global.innerHeight ? 'landscape' : 'portrait';
     let stableFullHeight = Math.max(global.innerHeight || 0, root.clientHeight || 0);
 
+    let wasKeyboardOpen = false;
+
     function resetWindowScroll() {
-      if (global.scrollY !== 0 || global.scrollX !== 0) {
+      const vv = global.visualViewport;
+      const vvShifted = vv && (Math.abs(vv.offsetTop || 0) > 0.5 || Math.abs(vv.offsetLeft || 0) > 0.5);
+      if (global.scrollY !== 0 || global.scrollX !== 0 || vvShifted) {
         global.scrollTo(0, 0);
       }
       if (root.scrollTop !== 0) root.scrollTop = 0;
@@ -446,7 +450,11 @@
 
       if (!keyboardLikelyOpen) {
         resetWindowScroll();
+        if (wasKeyboardOpen) {
+          global.dispatchEvent(new Event('resize'));
+        }
       }
+      wasKeyboardOpen = !!keyboardLikelyOpen;
     }
 
     document.addEventListener('focusin', function (e) {

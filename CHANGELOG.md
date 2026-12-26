@@ -2,6 +2,10 @@
 
 All notable updates and bug fixes to Focus (formerly Solstice Study) are documented here.
 
+## v1.3.10 — 2026-12-26 (Bug Fix)
+- **Fixed iPhone Touch Coordinate Offset:** Removed `position: fixed` from `html, body` on mobile (which shifted WebKit touch coordinates upward in iOS standalone PWA mode), mapped all canvas pointer events in `WorldEngine` and `Pet` directly through `canvas.getBoundingClientRect()`, sized both canvases from their live rendered bounding boxes with `ResizeObserver` + `visualViewport` + `pageshow` sync, and added touch-friendly prop hit padding so tapping the cat, lamp, mug, plant, or Study Pet lands on the exact spot you touch.
+- **Fixed Study Pet Dock Alignment:** Mapped bottom-dock floor coordinates into `#pet-canvas` space and kept grounded pets synced to the dock top so the pet stands cleanly above the bottom dock instead of overlapping it.
+
 ## v1.3.9 — 2026-12-26 (Feature)
 - **Redesigned Default App Icon (Warm Window):** Replaced the old icons with the new Twilight Sanctuary Portal / Warm Window artwork in crisp `512×512`, `192×192`, and `180×180` (`apple-touch-icon.png`) formats.
 - **3-Icon Switcher:** Added a visual **App Icon** picker in **Configure → General** (plus a clickable icon badge in the Main Menu and top bar) so you can switch between **Warm Window**, **Celestial Dial**, and **Frosted Hourglass** anytime — updating the in-app icon, browser tab favicon, `apple-touch-icon`, and PWA manifest (`manifest.json`, `manifest-dial.json`, `manifest-hourglass.json`) with full offline service-worker support.

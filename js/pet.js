@@ -152,6 +152,16 @@
     return 'Overweight Unit';
   }
 
+  function clientToCanvas(clientX, clientY) {
+    if (!canvas) return { x: clientX, y: clientY };
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return { x: clientX, y: clientY };
+    return {
+      x: ((clientX - rect.left) / rect.width) * width,
+      y: ((clientY - rect.top) / rect.height) * height
+    };
+  }
+
   function getFloorY() {
     if (document.body.classList.contains('is-zen')) {
       return height - 18;
@@ -159,8 +169,11 @@
     const dock = document.getElementById('bottom-dock');
     if (dock && !document.body.classList.contains('is-keyboard-open')) {
       const r = dock.getBoundingClientRect();
-      if (r.top > 120 && r.top < height) {
-        return Math.round(r.top - 4);
+      if (r.height > 0) {
+        const pt = clientToCanvas(r.left, r.top);
+        if (pt.y > 120 && pt.y < height) {
+          return Math.round(pt.y - 4);
+        }
       }
     }
     return height - 84;
@@ -191,8 +204,9 @@
 
   function resize() {
     if (!canvas) return;
-    const nextW = Math.max(1, document.documentElement.clientWidth || global.innerWidth);
-    const nextH = Math.max(1, document.documentElement.clientHeight || global.innerHeight);
+    const rect = canvas.getBoundingClientRect();
+    const nextW = Math.max(1, Math.round(rect.width || document.documentElement.clientWidth || global.innerWidth));
+    const nextH = Math.max(1, Math.round(rect.height || document.documentElement.clientHeight || global.innerHeight));
 
     const sameWidth = Math.abs(nextW - width) < 40;
     const kbOpen = document.body.classList.contains('is-keyboard-open');
@@ -200,7 +214,12 @@
       return;
     }
 
-    dpr = Math.min(global.devicePixelRatio || 1, 2);
+    const nextDpr = Math.min(global.devicePixelRatio || 1, 2);
+    if (nextW === width && nextH === height && nextDpr === dpr && canvas.width === Math.floor(nextW * nextDpr) && canvas.height === Math.floor(nextH * nextDpr)) {
+      return;
+    }
+
+    dpr = nextDpr;
     width = nextW;
     height = nextH;
     canvas.width = Math.floor(width * dpr);
@@ -209,7 +228,8 @@
     canvas.style.height = '100%';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     pet.x = Math.max(48, Math.min(width - 48, pet.x));
-    if (pet.y > getFloorY()) pet.y = getFloorY();
+    const floor = getFloorY();
+    if (pet.y > floor || (pet.grounded && !pet.onPlatformId)) pet.y = floor;
   }
 
   /* ---- FEEDING & TOY INTERACTIONS ---- */
@@ -684,6 +704,9 @@
     }
 
     // Clamp to viewport floor edges (or gently walk along widget platform top)
+    if (pet.grounded && !pet.onPlatformId && Math.abs(pet.y - floor) > 1) {
+      pet.y = floor;
+    }
     if (pet.x < 44) {
       pet.x = 44;
       pet.dir = 1;
@@ -1176,28 +1199,31 @@
       if (document.body.classList.contains('is-menu-open')) return;
       // Never hijack clicks inside form inputs or active buttons
       if (e.target.closest('button, input, textarea, select, a, .resize-handle')) return;
-      if (!isPointOnPet(e.clientX, e.clientY)) return;
+      resize();
+      const pt = clientToCanvas(e.clientX, e.clientY);
+      if (!isPointOnPet(pt.x, pt.y)) return;
 
       e.preventDefault();
       e.stopPropagation();
       pointerDownOnPet = true;
       isGrabbing = false;
       activePointerId = e.pointerId;
-      downX = prevPtrX = e.clientX;
-      downY = prevPtrY = e.clientY;
+      downX = prevPtrX = pt.x;
+      downY = prevPtrY = pt.y;
       throwVx = 0;
       throwVy = 0;
       rubDistance = 0;
     }, true);
 
     document.addEventListener('pointermove', function (e) {
+      const pt = clientToCanvas(e.clientX, e.clientY);
       if (!pointerDownOnPet || e.pointerId !== activePointerId) {
         if (document.body.classList.contains('is-menu-open')) {
           if (document.body.style.cursor === 'grab') document.body.style.cursor = '';
           return;
         }
         // Gentle hover cursor cue when hovering directly over pet
-        if (!e.target.closest('button, input, textarea, select, .resize-handle') && isPointOnPet(e.clientX, e.clientY)) {
+        if (!e.target.closest('button, input, textarea, select, .resize-handle') && isPointOnPet(pt.x, pt.y)) {
           document.body.style.cursor = 'grab';
         } else if (document.body.style.cursor === 'grab' || document.body.style.cursor === 'grabbing') {
           if (!isGrabbing) document.body.style.cursor = '';
@@ -1205,10 +1231,10 @@
         return;
       }
 
-      const dx = e.clientX - prevPtrX;
-      const dy = e.clientY - prevPtrY;
-      const totalDist = Math.hypot(e.clientX - downX, e.clientY - downY);
-      const liftDelta = downY - e.clientY;
+      const dx = pt.x - prevPtrX;
+      const dy = pt.y - prevPtrY;
+      const totalDist = Math.hypot(pt.x - downX, pt.y - downY);
+      const liftDelta = downY - pt.y;
 
       // Lifting upward or dragging away starts Grabbing; gentle side-to-side rubbing on pet is Petting!
       if (!isGrabbing && (liftDelta > 16 || totalDist > 34)) {
@@ -1221,8 +1247,8 @@
       }
 
       if (isGrabbing) {
-        pet.grabTargetX = Math.max(30, Math.min(width - 30, e.clientX));
-        pet.grabTargetY = Math.max(76, Math.min(getFloorY(), e.clientY + 18));
+        pet.grabTargetX = Math.max(30, Math.min(width - 30, pt.x));
+        pet.grabTargetY = Math.max(76, Math.min(getFloorY(), pt.y + 18));
         if (Math.abs(dx) > 1.5) pet.dir = dx > 0 ? 1 : -1;
         pet.pendulumVel += -dx * 0.12;
         throwVx = throwVx * 0.58 + (dx * 40) * 0.42;
@@ -1235,8 +1261,8 @@
         }
       }
 
-      prevPtrX = e.clientX;
-      prevPtrY = e.clientY;
+      prevPtrX = pt.x;
+      prevPtrY = pt.y;
     }, { passive: false });
 
     function releasePet(e) {
@@ -1336,8 +1362,20 @@
 
     global.addEventListener('resize', resize);
     global.addEventListener('orientationchange', function () {
+      resize();
       setTimeout(resize, 160);
     });
+    global.addEventListener('pageshow', resize);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) resize();
+    });
+    if (global.visualViewport) {
+      global.visualViewport.addEventListener('resize', resize);
+    }
+    if (typeof global.ResizeObserver === 'function') {
+      const ro = new global.ResizeObserver(resize);
+      ro.observe(canvas);
+    }
     bindGlobalPetPointer();
 
     // Bind Pet Sanctuary panel buttons

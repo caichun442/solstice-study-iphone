@@ -52,10 +52,21 @@
     return [rgbToCss(smoothSky[0]), rgbToCss(smoothSky[1]), rgbToCss(smoothSky[2])];
   }
 
+  function clientToCanvas(clientX, clientY) {
+    if (!canvas) return { x: clientX, y: clientY };
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return { x: clientX, y: clientY };
+    return {
+      x: ((clientX - rect.left) / rect.width) * width,
+      y: ((clientY - rect.top) / rect.height) * height
+    };
+  }
+
   function resize() {
     if (!canvas) return;
-    const nextW = Math.max(1, document.documentElement.clientWidth || global.innerWidth);
-    const nextH = Math.max(1, document.documentElement.clientHeight || global.innerHeight);
+    const rect = canvas.getBoundingClientRect();
+    const nextW = Math.max(1, Math.round(rect.width || document.documentElement.clientWidth || global.innerWidth));
+    const nextH = Math.max(1, Math.round(rect.height || document.documentElement.clientHeight || global.innerHeight));
 
     // Ignore transient vertical shrink caused by mobile soft keyboard so the
     // background canvas never freezes at half-height while typing.
@@ -65,7 +76,12 @@
       return;
     }
 
-    dpr = Math.min(global.devicePixelRatio || 1, 2);
+    const nextDpr = Math.min(global.devicePixelRatio || 1, 2);
+    if (nextW === width && nextH === height && nextDpr === dpr && canvas.width === Math.floor(nextW * nextDpr) && canvas.height === Math.floor(nextH * nextDpr)) {
+      return;
+    }
+
+    dpr = nextDpr;
     width = nextW;
     height = nextH;
     canvas.width = Math.floor(width * dpr);
@@ -83,11 +99,13 @@
     return (state.achievements && state.achievements.activeRelics) || [];
   }
 
-  function findHitProp(x, y) {
+  function findHitProp(x, y, isTouch) {
+    const pad = isTouch ? 12 : 0;
     let subtleMatch = null;
     for (let i = 0; i < activeProps.length; i++) {
       const p = activeProps[i];
-      if (Math.hypot(x - p.x, y - p.y) <= p.r) {
+      const radius = p.subtle ? p.r : (p.r + pad);
+      if (Math.hypot(x - p.x, y - p.y) <= radius) {
         if (p.subtle) subtleMatch = p;
         else return p;
       }
@@ -95,15 +113,15 @@
     return subtleMatch;
   }
 
-  function updateTooltip(x, y) {
+  function updateTooltip(x, y, clientX, clientY) {
     if (!tooltipEl || !canvas) return;
-    const prop = findHitProp(x, y);
+    const prop = findHitProp(x, y, false);
     hoveredProp = prop;
     canvas.classList.toggle('is-prop-hover', !!(prop && !prop.subtle));
     if (prop && !prop.subtle) {
       tooltipEl.textContent = prop.label;
-      tooltipEl.style.left = x + 'px';
-      tooltipEl.style.top = y + 'px';
+      tooltipEl.style.left = (clientX !== undefined ? clientX : x) + 'px';
+      tooltipEl.style.top = (clientY !== undefined ? clientY : y) + 'px';
       tooltipEl.classList.add('is-visible');
     } else {
       tooltipEl.classList.remove('is-visible');
@@ -118,9 +136,9 @@
     }
   }
 
-  function handleWorldClick(x, y) {
+  function handleWorldClick(x, y, isTouch) {
     const atmo = Solstice.ThemeEngine.getAtmosphere();
-    const hit = findHitProp(x, y);
+    const hit = findHitProp(x, y, isTouch);
 
     if (hit) {
       const msg = Solstice.Scenes.triggerProp(hit.id, x, y, atmo, particles);
@@ -223,7 +241,25 @@
     const initial = Solstice.ThemeEngine.getAtmosphere();
     particles.setAtmosphere(initial.season, initial.time);
 
+    let activePointerId = null;
+
     global.addEventListener('resize', resize);
+    global.addEventListener('orientationchange', function () {
+      resize();
+      setTimeout(resize, 160);
+    });
+    global.addEventListener('pageshow', resize);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) resize();
+    });
+    if (global.visualViewport) {
+      global.visualViewport.addEventListener('resize', resize);
+    }
+    if (typeof global.ResizeObserver === 'function') {
+      const ro = new global.ResizeObserver(resize);
+      ro.observe(canvas);
+    }
+
     global.addEventListener('solstice:atmosphere-change', function (e) {
       if (e.detail && particles) {
         particles.setAtmosphere(e.detail.season, e.detail.time);
@@ -231,23 +267,24 @@
     });
 
     global.addEventListener('pointermove', function (e) {
-      pointerNormX = (e.clientX / Math.max(1, width) - 0.5) * 2;
-      pointerNormY = (e.clientY / Math.max(1, height) - 0.5) * 2;
+      const pt = clientToCanvas(e.clientX, e.clientY);
+      pointerNormX = (pt.x / Math.max(1, width) - 0.5) * 2;
+      pointerNormY = (pt.y / Math.max(1, height) - 0.5) * 2;
 
       if (e.target === canvas && e.pointerType !== 'touch') {
-        updateTooltip(e.clientX, e.clientY);
+        updateTooltip(pt.x, pt.y, e.clientX, e.clientY);
       } else if (tooltipEl) {
         tooltipEl.classList.remove('is-visible');
         hoveredProp = null;
       }
 
-      if (isDraggingWorld) {
-        const dx = e.clientX - lastDragX;
-        const dy = e.clientY - lastDragY;
+      if (isDraggingWorld && (activePointerId === null || e.pointerId === activePointerId)) {
+        const dx = pt.x - lastDragX;
+        const dy = pt.y - lastDragY;
         dragDistance += Math.hypot(dx, dy);
-        particles.injectBreeze(e.clientX, e.clientY, dx, dy);
-        lastDragX = e.clientX;
-        lastDragY = e.clientY;
+        particles.injectBreeze(pt.x, pt.y, dx, dy);
+        lastDragX = pt.x;
+        lastDragY = pt.y;
       }
     }, { passive: true });
 
@@ -259,17 +296,30 @@
     }, { passive: true });
 
     canvas.addEventListener('pointerdown', function (e) {
+      resize();
+      const pt = clientToCanvas(e.clientX, e.clientY);
       isDraggingWorld = true;
-      lastDragX = e.clientX;
-      lastDragY = e.clientY;
+      activePointerId = e.pointerId;
+      lastDragX = pt.x;
+      lastDragY = pt.y;
       dragDistance = 0;
     });
 
+    function cancelWorldDrag(e) {
+      if (!isDraggingWorld) return;
+      if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+      isDraggingWorld = false;
+      activePointerId = null;
+    }
+
     global.addEventListener('pointerup', function (e) {
       if (!isDraggingWorld) return;
+      if (activePointerId !== null && e.pointerId !== activePointerId) return;
       isDraggingWorld = false;
+      activePointerId = null;
+      const pt = clientToCanvas(e.clientX, e.clientY);
       if (dragDistance < 14 && e.target === canvas) {
-        handleWorldClick(e.clientX, e.clientY);
+        handleWorldClick(pt.x, pt.y, e.pointerType === 'touch');
       } else if (dragDistance >= 45) {
         if (hintTextEl) hintTextEl.textContent = 'You stirred a seasonal breeze';
         global.dispatchEvent(new CustomEvent('solstice:world-interact', {
@@ -277,6 +327,8 @@
         }));
       }
     });
+
+    global.addEventListener('pointercancel', cancelWorldDrag);
 
     lastFrame = performance.now();
     global.requestAnimationFrame(frame);
