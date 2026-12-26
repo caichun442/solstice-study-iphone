@@ -134,6 +134,16 @@
 
   const CHANGELOG = [
     {
+      version: 'v1.3.8',
+      date: '2026-12-26',
+      tag: 'Bug Fix',
+      title: 'iOS Standalone Top Status-Bar Blur Fix',
+      items: [
+        'Switched apple-mobile-web-app-status-bar-style from black-translucent to default to stop iOS 26/27 from rendering a hazy system blur mask over the top control bar.',
+        'Added a live sky-matched top safe-area strip (.pwa-status-strip, synced via --sky-top) in standalone mode and gave the mobile top bar crisper backing, will-change: auto, and extra top clearance below the status bar.'
+      ]
+    },
+    {
       version: 'v1.3.7',
       date: '2026-12-26',
       tag: 'Bug Fix',

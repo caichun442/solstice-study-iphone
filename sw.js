@@ -1,5 +1,5 @@
 /* Focus — Lightweight Offline Service Worker */
-const CACHE_NAME = 'focus-study-v7';
+const CACHE_NAME = 'focus-study-v8';
 const APP_SHELL = [
   './',
   './index.html',

@@ -244,6 +244,7 @@
     const aiEmblem = document.getElementById('ai-emblem');
     if (aiEmblem) aiEmblem.textContent = atmo.sceneMeta.emblem;
 
+    root.style.setProperty('--sky-top', atmo.sky[0]);
     const metaTheme = document.getElementById('meta-theme-color');
     if (metaTheme) metaTheme.setAttribute('content', atmo.sky[0]);
 

@@ -622,6 +622,25 @@ body.is-zen .world-hint-pill {
   }
 }
 
+/* Standalone iOS PWA top safe-area backing strip (hidden outside standalone mode) */
+.pwa-status-strip {
+  display: none;
+}
+
+@media (display-mode: standalone) {
+  .pwa-status-strip {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--sky-top, #132038);
+    z-index: 80;
+    pointer-events: none;
+  }
+}
+
 /* iPhone & Mobile Layout (Portrait + Landscape phones) */
 @media (max-width: 900px), (max-height: 500px) {
   .desktop-only {
@@ -629,7 +648,7 @@ body.is-zen .world-hint-pill {
   }
 
   .top-bar {
-    top: calc(max(8px, env(safe-area-inset-top)) + var(--vv-top, 0px));
+    top: calc(max(10px, env(safe-area-inset-top)) + var(--vv-top, 0px));
     left: max(10px, env(safe-area-inset-left));
     right: max(10px, env(safe-area-inset-right));
     transform: none;
@@ -638,6 +657,8 @@ body.is-zen .world-hint-pill {
     gap: 8px;
     justify-content: space-between;
     overflow: visible;
+    background: var(--glass-bg-strong);
+    will-change: auto;
     z-index: 52;
   }
 
@@ -805,10 +826,10 @@ body.is-zen .world-hint-pill {
     left: max(10px, env(safe-area-inset-left)) !important;
     right: max(10px, env(safe-area-inset-right)) !important;
     width: auto !important;
-    top: calc(max(8px, env(safe-area-inset-top)) + 54px + var(--vv-top, 0px)) !important;
+    top: calc(max(10px, env(safe-area-inset-top)) + 56px + var(--vv-top, 0px)) !important;
     bottom: auto !important;
     height: auto !important;
-    max-height: calc(var(--vvh, 100dvh) - max(8px, env(safe-area-inset-top)) - max(10px, env(safe-area-inset-bottom)) - 134px) !important;
+    max-height: calc(var(--vvh, 100dvh) - max(10px, env(safe-area-inset-top)) - max(10px, env(safe-area-inset-bottom)) - 136px) !important;
     border-radius: 20px;
   }
 
@@ -818,7 +839,7 @@ body.is-zen .world-hint-pill {
   .music-panel,
   .pet-panel,
   .settings-panel {
-    height: min(580px, calc(var(--vvh, 100dvh) - max(8px, env(safe-area-inset-top)) - max(10px, env(safe-area-inset-bottom)) - 134px)) !important;
+    height: min(580px, calc(var(--vvh, 100dvh) - max(10px, env(safe-area-inset-top)) - max(10px, env(safe-area-inset-bottom)) - 136px)) !important;
   }
 
   /* When iPhone virtual keyboard is open, hide bottom dock and fit panel cleanly above keyboard */
@@ -859,6 +880,33 @@ body.is-zen .world-hint-pill {
 
   .resize-handle {
     display: none !important;
+  }
+}
+
+/* Extra clearance in iOS standalone Home-Screen mode so top bar sits cleanly below the status bar */
+@media (display-mode: standalone) and (max-width: 900px) {
+  .top-bar {
+    top: calc(max(14px, calc(env(safe-area-inset-top) + 8px)) + var(--vv-top, 0px));
+  }
+
+  .timer-panel,
+  .ai-panel,
+  .music-panel,
+  .dict-panel,
+  .achieve-panel,
+  .pet-panel,
+  .settings-panel {
+    top: calc(max(14px, calc(env(safe-area-inset-top) + 8px)) + 56px + var(--vv-top, 0px)) !important;
+    max-height: calc(var(--vvh, 100dvh) - max(14px, calc(env(safe-area-inset-top) + 8px)) - max(10px, env(safe-area-inset-bottom)) - 136px) !important;
+  }
+
+  .ai-panel,
+  .dict-panel,
+  .achieve-panel,
+  .music-panel,
+  .pet-panel,
+  .settings-panel {
+    height: min(580px, calc(var(--vvh, 100dvh) - max(14px, calc(env(safe-area-inset-top) + 8px)) - max(10px, env(safe-area-inset-bottom)) - 136px)) !important;
   }
 }
 

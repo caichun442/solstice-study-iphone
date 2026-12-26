@@ -2,6 +2,10 @@
 
 All notable updates and bug fixes to Focus (formerly Solstice Study) are documented here.
 
+## v1.3.8 — 2026-12-26 (Bug Fix)
+- **iOS Standalone Top Status-Bar Blur Fix:** Changed `apple-mobile-web-app-status-bar-style` from `black-translucent` to `default` so iOS 26/27 stops drawing a progressive blur overlay across the top control bar in Home-Screen PWA mode.
+- **Crisper Mobile Top Bar & Safe-Area Strip:** Added a real DOM sky-matched safe-area backing strip (`.pwa-status-strip`, driven by `--sky-top` in `ThemeEngine`) in `display-mode: standalone`, disabled `will-change` raster blurring on the mobile top bar, strengthened its glass backing (`--glass-bg-strong`), and added extra vertical clearance below the status bar.
+
 ## v1.3.7 — 2026-12-26 (Bug Fix)
 - **iOS Anti-Zoom Lock:** Updated `<meta name="viewport">` with `minimum-scale=1.0, maximum-scale=1.0, user-scalable=no`, enforced `font-size: 16px !important` on **all** text/number/password/search/url inputs, textareas, and selects on iOS/mobile, enabled `touch-action: manipulation` to kill double-tap zoom, and added gesture/multi-touch/Ctrl+wheel/zoom-hotkey guards.
 - **Fixed Floating / Half-Height Background Canvas:** Locked `html, body` with `position: fixed; inset: 0` on mobile, switched `#world-canvas` and `#pet-canvas` to `inset: 0; width: 100%; height: 100%`, prevented transient keyboard height shrinkage from freezing the canvases, added `visualViewport.scale` checks so zoomed viewports aren't mistaken for an open keyboard, and snapped scroll back to `(0, 0)` after dismissing the keyboard.
