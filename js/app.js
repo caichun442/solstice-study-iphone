@@ -11,6 +11,14 @@
       const tag = (e.target && e.target.tagName) || '';
       const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
 
+      if (e.key === 'F11' || (e.altKey && e.key === 'Enter' && !isTyping)) {
+        e.preventDefault();
+        if (Solstice.Workspace && Solstice.Workspace.toggleFullscreen) {
+          Solstice.Workspace.toggleFullscreen();
+        }
+        return;
+      }
+
       if (e.key === 'Escape') {
         if (Solstice.Settings && Solstice.Settings.isMainMenuOpen()) {
           Solstice.Settings.closeMainMenu();
@@ -18,6 +26,10 @@
         }
         if (document.body.classList.contains('is-zen')) {
           Solstice.Workspace.setZenMode(false);
+          return;
+        }
+        if (!isTyping && Solstice.Workspace && Solstice.Workspace.isFullscreen && Solstice.Workspace.isFullscreen()) {
+          Solstice.Workspace.setFullscreen(false);
           return;
         }
       }

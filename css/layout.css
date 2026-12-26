@@ -137,6 +137,18 @@
   flex-shrink: 0;
 }
 
+#btn-fullscreen .icon-fs-exit {
+  display: none;
+}
+
+body.is-fullscreen #btn-fullscreen .icon-fs-enter {
+  display: none;
+}
+
+body.is-fullscreen #btn-fullscreen .icon-fs-exit {
+  display: block;
+}
+
 /* Floating Draggable Panels */
 .floating-panel {
   position: fixed;

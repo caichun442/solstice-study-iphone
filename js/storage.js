@@ -32,6 +32,7 @@
       aiEnabled: true,           // Master switch to completely enable/disable AI Chat
       achievementsEnabled: true, // Master switch to completely enable/disable Achievements & Relics
       showMainMenuOnStart: true, // Show frosted Main Menu on startup
+      startInFullscreen: false,  // Launch PC desktop app in native fullscreen
       smoothness: 'ultra',       // 'ultra' | 'standard' | 'reduced'
       glassBlur: 24,             // px
       grainOpacity: 0.09,        // 0..0.20

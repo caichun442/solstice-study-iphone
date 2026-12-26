@@ -8,6 +8,7 @@
   const Solstice = (global.Solstice = global.Solstice || {});
 
   let topZ = 24;
+  let desktopFullscreen = false;
   const panels = {};
 
   const PANEL_MIN_SIZES = {
@@ -555,6 +556,32 @@
       resetBtn.addEventListener('click', resetLayout);
     }
 
+    const fsBtn = document.getElementById('btn-fullscreen');
+    if (fsBtn) {
+      fsBtn.addEventListener('click', function () {
+        toggleFullscreen();
+      });
+    }
+
+    document.addEventListener('fullscreenchange', function () {
+      if (!hasNativeDesktopFullscreen()) {
+        syncFullscreenUI(!!document.fullscreenElement);
+      }
+    });
+
+    if (hasNativeDesktopFullscreen()) {
+      const cfg = Solstice.Storage.load().settings || {};
+      if (cfg.startInFullscreen) {
+        setFullscreen(true);
+      } else if (typeof global.solsticeDesktopIsFullscreen === 'function') {
+        Promise.resolve(global.solsticeDesktopIsFullscreen()).then(function (active) {
+          syncFullscreenUI(!!active);
+        }).catch(function () {});
+      }
+    } else {
+      syncFullscreenUI(!!document.fullscreenElement);
+    }
+
     syncDockState();
     initTactileGlassEffects();
     initMobileViewportSync();
@@ -575,12 +602,85 @@
     });
   }
 
+  function hasNativeDesktopFullscreen() {
+    return typeof global.solsticeDesktopSetFullscreen === 'function';
+  }
+
+  function isFullscreen() {
+    if (hasNativeDesktopFullscreen()) return desktopFullscreen;
+    return !!document.fullscreenElement;
+  }
+
+  function syncFullscreenUI(active) {
+    desktopFullscreen = !!active;
+    document.body.classList.toggle('is-fullscreen', desktopFullscreen);
+    const fsBtn = document.getElementById('btn-fullscreen');
+    if (fsBtn) {
+      fsBtn.classList.toggle('is-active', desktopFullscreen);
+      fsBtn.setAttribute('aria-pressed', desktopFullscreen ? 'true' : 'false');
+      fsBtn.title = desktopFullscreen ? 'Exit Fullscreen (F11)' : 'Toggle Fullscreen (F11)';
+    }
+    const cfgFs = document.getElementById('cfg-fullscreen-mode');
+    if (cfgFs) cfgFs.checked = desktopFullscreen;
+    global.dispatchEvent(new CustomEvent('solstice:fullscreen-change', { detail: { fullscreen: desktopFullscreen } }));
+  }
+
+  function setFullscreen(enable) {
+    const target = !!enable;
+    if (hasNativeDesktopFullscreen()) {
+      return Promise.resolve(global.solsticeDesktopSetFullscreen(target))
+        .then(function (active) {
+          syncFullscreenUI(!!active);
+          setTimeout(function () { global.dispatchEvent(new Event('resize')); }, 60);
+          return !!active;
+        })
+        .catch(function () {
+          return desktopFullscreen;
+        });
+    }
+
+    const root = document.documentElement;
+    if (target) {
+      if (document.fullscreenElement) {
+        syncFullscreenUI(true);
+        return Promise.resolve(true);
+      }
+      if (root.requestFullscreen) {
+        return root.requestFullscreen().then(function () {
+          syncFullscreenUI(true);
+          return true;
+        }).catch(function () {
+          return false;
+        });
+      }
+      return Promise.resolve(false);
+    }
+
+    if (document.fullscreenElement && document.exitFullscreen) {
+      return document.exitFullscreen().then(function () {
+        syncFullscreenUI(false);
+        return false;
+      }).catch(function () {
+        return !!document.fullscreenElement;
+      });
+    }
+    syncFullscreenUI(false);
+    return Promise.resolve(false);
+  }
+
+  function toggleFullscreen() {
+    return setFullscreen(!isFullscreen());
+  }
+
   Solstice.Workspace = {
     init: init,
     openPanel: openPanel,
     closePanel: closePanel,
     togglePanel: togglePanel,
     setZenMode: setZenMode,
+    setFullscreen: setFullscreen,
+    toggleFullscreen: toggleFullscreen,
+    isFullscreen: isFullscreen,
     resetLayout: resetLayout,
     showToast: showToast,
     escapeHtml: escapeHtml,

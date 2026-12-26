@@ -88,6 +88,8 @@
     setVal('cfg-ai-enabled', s.aiEnabled !== false);
     setVal('cfg-achievements-enabled', s.achievementsEnabled !== false);
     setVal('cfg-menu-on-start', s.showMainMenuOnStart !== false);
+    setVal('cfg-fullscreen-mode', Solstice.Workspace && Solstice.Workspace.isFullscreen ? Solstice.Workspace.isFullscreen() : false);
+    setVal('cfg-start-fullscreen', !!s.startInFullscreen);
     setVal('cfg-ui-lang', s.uiLang || 'en');
     setVal('cfg-dict-lang', s.dictLang || 'zh-TW');
     setVal('cfg-pet-enabled', pet && pet.enabled !== false);
@@ -308,6 +310,22 @@
         Solstice.Storage.updateSection('pet', function (p) { p.enabled = petVis.checked; });
         const petPanelToggle = document.getElementById('pet-visible-toggle');
         if (petPanelToggle) petPanelToggle.checked = petVis.checked;
+      });
+    }
+
+    // Fullscreen Mode live toggle & Start in Fullscreen preference
+    const fsMode = document.getElementById('cfg-fullscreen-mode');
+    if (fsMode) {
+      fsMode.addEventListener('change', function () {
+        if (Solstice.Workspace && Solstice.Workspace.setFullscreen) {
+          Solstice.Workspace.setFullscreen(fsMode.checked);
+        }
+      });
+    }
+    const startFs = document.getElementById('cfg-start-fullscreen');
+    if (startFs) {
+      startFs.addEventListener('change', function () {
+        Solstice.Storage.updateSection('settings', function (s) { s.startInFullscreen = startFs.checked; });
       });
     }
 

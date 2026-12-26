@@ -2,6 +2,10 @@
 
 All notable updates and bug fixes to Focus (formerly Solstice Study) are documented here.
 
+## v1.3.6 — 2026-12-26 (PC Feature)
+- **Native Windows PC Fullscreen Mode:** Added true borderless Win32 fullscreen support to `SolsticeStudy.exe` (`fullscreen_windows.go`), covering the entire active monitor including the taskbar and cleanly restoring the previous window bounds or maximized state on exit.
+- **Fullscreen Button, Shortcuts & Configure Switches:** Added a Fullscreen toggle icon in the desktop top bar, `F11` / `Alt+Enter` / `Escape` keyboard shortcuts (with Web Fullscreen API fallback in desktop browsers), and **Fullscreen Mode** + **Start in Fullscreen (PC)** switches in **Configure → General**.
+
 ## v1.3.5 — 2026-12-26 (Bug Fix)
 - **OpenRouter Model Sync & Strict Routing:** Auto-saved model dropdown & Custom Model ID live on input/change so switching models never silently sends an older saved model, passed `provider: { allow_fallbacks: false }` to prevent silent OpenRouter fallbacks, and displayed the exact served model ID on every AI reply bubble.
 - **Mobile AI Drawer Polish:** Made `#ai-settings-drawer` scrollable with auto-close on send, disabled spellcheck/autocorrect on the Custom Model ID input, and shortened the input placeholder so it never clips on iPhone.

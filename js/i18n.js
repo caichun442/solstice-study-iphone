@@ -134,6 +134,17 @@
 
   const CHANGELOG = [
     {
+      version: 'v1.3.6',
+      date: '2026-12-26',
+      tag: 'PC Feature',
+      title: 'Native Windows PC Fullscreen Mode (F11, Top-Bar Button & Startup Option)',
+      items: [
+        'Added true borderless native Windows fullscreen support in SolsticeStudy.exe (hides titlebar, window frame, and taskbar cleanly across the active monitor and restores exact window size/maximized state on exit).',
+        'Added a Fullscreen toggle button in the top bar plus F11, Alt+Enter, and Escape shortcuts (with automatic Web Fullscreen API support in desktop browsers).',
+        'Added "Fullscreen Mode (F11)" and "Start in Fullscreen (PC)" switches inside Configure -> General.'
+      ]
+    },
+    {
       version: 'v1.3.5',
       date: '2026-12-26',
       tag: 'Bug Fix',
