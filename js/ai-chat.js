@@ -153,6 +153,8 @@
   }
 
   function sendPrompt(rawText) {
+    const settings = Solstice.Storage.load().settings || {};
+    if (settings.aiEnabled === false) return;
     const text = (rawText || '').trim();
     if (!text || isStreaming) return;
 
@@ -294,10 +296,12 @@
   }
 
   function askAboutWord(word, mode, shortDef) {
+    const settings = Solstice.Storage.load().settings || {};
+    if (settings.aiEnabled === false) return;
     Solstice.Workspace.openPanel('ai');
     let prompt = '';
     if (mode === 'zh') {
-      prompt = '请用生动优雅的中文精讲英文单词 "' + word + '"' + (shortDef ? '（' + shortDef + '）' : '') + '：包括核心中文释义、语境细微差别、常见搭配，以及 2 句地道中英双语例句。';
+      prompt = '請用生動優雅的繁體中文精講英文單字 "' + word + '"' + (shortDef ? '（' + shortDef + '）' : '') + '：包含核心繁中釋義、語境細微差別、常見搭配，以及 2 句地道中英雙語例句。';
     } else if (mode === 'mnemonic') {
       prompt = 'Give me a vivid, unforgettable memory hook (mnemonic) and one short modern sentence for the word "' + word + '"' + (shortDef ? ' (' + shortDef + ')' : '') + '.';
     } else if (mode === 'context') {

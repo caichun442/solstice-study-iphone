@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#132038" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Solstice" />
+  <meta name="apple-mobile-web-app-title" content="Focus" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Solstice Study — Living Focus Sanctuary</title>
+  <title>Focus — Study Timer</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
@@ -48,10 +48,10 @@
 
     <!-- TOP ATMOSPHERE CONTROL BAR -->
     <header id="top-bar" class="top-bar glass-panel glass-pill-bar" aria-label="Environment Controls">
-      <div class="brand-chip" title="Solstice Study — Click anywhere on the background to interact!">
+      <button id="btn-open-main-menu" class="brand-chip brand-chip-btn" type="button" title="Open Main Menu (H)">
         <span class="brand-orb" aria-hidden="true"></span>
-        <span class="brand-name">Solstice</span>
-      </div>
+        <span class="brand-name" data-i18n="appName">Focus</span>
+      </button>
 
       <button id="btn-mobile-atmo" class="mobile-atmo-btn" type="button" aria-expanded="false" aria-controls="top-bar-controls" title="Change Scene, Season &amp; Time">
         <span id="mobile-atmo-label">Study · Winter Night</span>
@@ -103,6 +103,9 @@
       <div class="bar-divider desktop-only" aria-hidden="true"></div>
 
       <div class="bar-actions">
+        <button id="btn-open-configure" class="icon-btn" title="Configure &amp; Settings (,)" aria-label="Open Configure Menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
         <button id="btn-quick-mute" class="icon-btn" title="Toggle Audio Mute" aria-label="Toggle Audio Mute">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
         </button>
@@ -208,7 +211,7 @@
         <div class="panel-title-group">
           <span class="ai-atmosphere-emblem" id="ai-emblem" aria-hidden="true">✦</span>
           <div class="ai-title-stack">
-            <h2 class="panel-title">Solstice AI</h2>
+            <h2 class="panel-title" data-i18n="panelAi">Focus AI</h2>
             <span class="ai-subtitle" id="ai-atmosphere-badge">Paired · Winter Night</span>
           </div>
         </div>
@@ -409,14 +412,15 @@
       </div>
     </section>
 
-    <!-- FANCY EDITORIAL DICTIONARY & VOCAB VAULT PANEL -->
-    <section id="panel-dictionary" class="floating-panel glass-panel dict-panel" data-panel="dictionary" aria-label="Fancy Editorial Dictionary">
+    <!-- EDITORIAL DICTIONARY & VOCAB VAULT PANEL -->
+    <section id="panel-dictionary" class="floating-panel glass-panel dict-panel" data-panel="dictionary" aria-label="Dictionary">
       <div class="panel-header panel-drag-handle">
         <div class="panel-title-group">
           <span class="panel-dot"></span>
-          <h2 class="panel-title dict-brand-serif">Lexicon</h2>
+          <h2 class="panel-title dict-brand-serif" data-i18n="panelDict">Dictionary</h2>
         </div>
         <div class="panel-header-actions">
+          <select id="dict-lang-select" class="glass-select dict-lang-select" title="Dictionary explanation language" aria-label="Dictionary explanation language"></select>
           <button class="panel-btn" data-action="minimize" data-target="dictionary" title="Close Dictionary" aria-label="Close Dictionary">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
@@ -432,7 +436,7 @@
       <!-- Lookup Pane -->
       <div class="dict-pane is-active" data-pane="lookup">
         <form id="dict-search-form" class="dict-search-bar">
-          <input type="text" id="dict-search-input" class="glass-input" placeholder="Search English or 中文 word…" autocomplete="off" />
+          <input type="text" id="dict-search-input" class="glass-input" placeholder="Search English or 繁體中文…" autocomplete="off" />
           <button type="submit" class="btn-primary btn-xs">Define</button>
         </form>
         <div id="dict-history-row" class="dict-history-row"></div>
@@ -572,31 +576,213 @@
       </div>
     </section>
 
+    <!-- CENTRALIZED CONFIGURE / SETTINGS & CHANGE LOG PANEL -->
+    <section id="panel-settings" class="floating-panel glass-panel settings-panel" data-panel="settings" aria-label="Configure Settings">
+      <div class="panel-header panel-drag-handle">
+        <div class="panel-title-group">
+          <span class="panel-dot"></span>
+          <h2 class="panel-title" data-i18n="panelSettings">Configure</h2>
+        </div>
+        <div class="panel-header-actions">
+          <button class="panel-btn" data-action="minimize" data-target="settings" title="Close Configure" aria-label="Close Configure">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sub-tabs" id="settings-tabs" role="tablist">
+        <button class="sub-tab is-active" data-tab="general">General</button>
+        <button class="sub-tab" data-tab="timer">Timer &amp; Audio</button>
+        <button class="sub-tab" data-tab="texture">Smoothness</button>
+        <button class="sub-tab" data-tab="changelog">Change Log</button>
+      </div>
+
+      <!-- Tab 1: General & AI Switch -->
+      <div class="settings-pane is-active" data-pane="general">
+        <div class="cfg-card cfg-highlight">
+          <div class="cfg-switch-row">
+            <div>
+              <div class="cfg-label">Enable AI Chat</div>
+              <div class="cfg-desc">Turn off to completely hide AI Chat, its dock icon, shortcut, and Dictionary AI buttons.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="cfg-ai-enabled" checked />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="cfg-switch-row">
+            <div>
+              <div class="cfg-label">Enable Achievements &amp; Relics</div>
+              <div class="cfg-desc">Turn off to hide Relics, unlock toasts, XP/streak badges, and scene relics for a minimalist focus timer.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="cfg-achievements-enabled" checked />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="cfg-card">
+          <div class="cfg-field">
+            <label class="cfg-label" for="cfg-dict-lang">Dictionary Language (Default: 繁體中文)</label>
+            <select id="cfg-dict-lang" class="glass-select"></select>
+          </div>
+          <div class="cfg-field">
+            <label class="cfg-label" for="cfg-ui-lang">Interface Language</label>
+            <select id="cfg-ui-lang" class="glass-select">
+              <option value="en">English</option>
+              <option value="zh-TW">繁體中文 (Traditional Chinese)</option>
+              <option value="zh-CN">简体中文 (Simplified Chinese)</option>
+            </select>
+          </div>
+          <div class="cfg-field">
+            <label class="cfg-label" for="cfg-hemisphere">Season Hemisphere</label>
+            <select id="cfg-hemisphere" class="glass-select">
+              <option value="north">Northern Hemisphere</option>
+              <option value="south">Southern Hemisphere</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cfg-card">
+          <div class="cfg-switch-row">
+            <div>
+              <div class="cfg-label">Show Main Menu on Startup</div>
+              <div class="cfg-desc">Open the Focus hub screen when launching the app.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="cfg-menu-on-start" checked />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="cfg-switch-row">
+            <div>
+              <div class="cfg-label">Show Study Pet</div>
+              <div class="cfg-desc">Toggle your roaming Dog, Cat, Turtle, or Parrot companion.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="cfg-pet-enabled" checked />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="cfg-actions-row">
+          <button id="btn-cfg-open-menu" class="btn-subtle btn-sm" type="button">Open Main Menu</button>
+          <button id="btn-cfg-reset-layout" class="btn-subtle btn-sm" type="button">Reset Layout</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Timer & Audio -->
+      <div class="settings-pane" data-pane="timer">
+        <div class="cfg-card">
+          <div class="cfg-label">Default Timer Durations (minutes)</div>
+          <div class="cfg-grid-4">
+            <label class="mini-field"><span>Pomodoro</span><input type="number" id="cfg-pomo-mins" min="1" max="180" value="25" /></label>
+            <label class="mini-field"><span>Short Brk</span><input type="number" id="cfg-short-mins" min="1" max="60" value="5" /></label>
+            <label class="mini-field"><span>Long Brk</span><input type="number" id="cfg-long-mins" min="1" max="90" value="15" /></label>
+            <label class="mini-field"><span>Deep 50</span><input type="number" id="cfg-deep-mins" min="5" max="180" value="50" /></label>
+          </div>
+          <button id="btn-cfg-apply-timer" class="btn-primary btn-xs" type="button" style="align-self:flex-start;">Apply Durations</button>
+        </div>
+
+        <div class="cfg-card">
+          <div class="cfg-switch-row">
+            <div>
+              <div class="cfg-label">Auto-Advance Phases</div>
+              <div class="cfg-desc">Automatically begin the next break or focus cycle when timer finishes.</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="cfg-auto-advance" /><span class="switch-track"></span></label>
+          </div>
+          <div class="cfg-switch-row">
+            <div>
+              <div class="cfg-label">Completion Singing Bowl</div>
+              <div class="cfg-desc">Play gentle chime when a session ends.</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="cfg-bell-enabled" checked /><span class="switch-track"></span></label>
+          </div>
+          <div class="cfg-switch-row">
+            <div>
+              <div class="cfg-label">World &amp; Pet Sound Effects</div>
+              <div class="cfg-desc">Play chimes, lamp clicks, and pet voices on interaction.</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="cfg-sfx-enabled" checked /><span class="switch-track"></span></label>
+          </div>
+          <div class="cfg-switch-row">
+            <div>
+              <div class="cfg-label">Auto-Sync Ambience to Scene</div>
+              <div class="cfg-desc">Adjust rain/fire/chimes automatically when changing environments.</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="cfg-audio-autosync" checked /><span class="switch-track"></span></label>
+          </div>
+          <div class="mixer-row" style="margin-top:4px;">
+            <span class="mixer-name">Master Vol</span>
+            <input type="range" id="cfg-master-vol" class="glass-slider" min="0" max="1" step="0.01" value="0.8" />
+            <span class="mixer-val" id="cfg-master-vol-val">80%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Texture & Smoothness -->
+      <div class="settings-pane" data-pane="texture">
+        <div class="cfg-card">
+          <div class="cfg-field">
+            <label class="cfg-label" for="cfg-smoothness">Motion Smoothness</label>
+            <select id="cfg-smoothness" class="glass-select">
+              <option value="ultra">Ultra Smooth (Silky Transitions &amp; Springs)</option>
+              <option value="standard">Standard Smooth</option>
+              <option value="reduced">Reduced Motion</option>
+            </select>
+          </div>
+          <div class="mixer-row">
+            <span class="mixer-name">Glass Blur</span>
+            <input type="range" id="cfg-glass-blur" class="glass-slider" min="8" max="34" step="1" value="24" />
+            <span class="mixer-val" id="cfg-glass-blur-val">24px</span>
+          </div>
+          <div class="mixer-row">
+            <span class="mixer-name">Fine Grain</span>
+            <input type="range" id="cfg-grain-opacity" class="glass-slider" min="0" max="20" step="1" value="9" />
+            <span class="mixer-val" id="cfg-grain-opacity-val">9%</span>
+          </div>
+          <div class="mixer-row">
+            <span class="mixer-name">Parallax</span>
+            <input type="range" id="cfg-parallax" class="glass-slider" min="0" max="150" step="5" value="100" />
+            <span class="mixer-val" id="cfg-parallax-val">100%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Change Log -->
+      <div class="settings-pane" data-pane="changelog">
+        <div id="changelog-list" class="changelog-list"></div>
+      </div>
+    </section>
+
     <!-- BOTTOM STUDIO DOCK -->
     <nav id="bottom-dock" class="bottom-dock glass-panel glass-pill-bar" aria-label="Workspace Tools">
-      <button class="dock-btn is-active" data-toggle-panel="timer" title="Study Timer">
+      <button class="dock-btn is-active" data-toggle-panel="timer" title="Timer">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2"></path><path d="M9 2h6"></path></svg>
-        <span>Timer</span>
+        <span data-i18n="dockTimer">Timer</span>
       </button>
-      <button class="dock-btn" data-toggle-panel="music" title="Music & Ambient Soundscapes (M)">
+      <button class="dock-btn" data-toggle-panel="music" title="Music &amp; Soundscapes (M)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-        <span>Music</span>
+        <span data-i18n="dockMusic">Music</span>
       </button>
-      <button class="dock-btn" data-toggle-panel="dictionary" title="Fancy Bilingual Dictionary (D)">
+      <button class="dock-btn" data-toggle-panel="dictionary" title="Dictionary (D)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-        <span>Lexicon</span>
+        <span data-i18n="dockDict">Dictionary</span>
       </button>
-      <button class="dock-btn" data-toggle-panel="pet" title="Interactive Study Pet (P)">
+      <button class="dock-btn" data-toggle-panel="pet" title="Study Pet (P)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"></path></svg>
-        <span>Pet</span>
+        <span data-i18n="dockPet">Pet</span>
       </button>
-      <button class="dock-btn" data-toggle-panel="achievements" title="Achievements & Scene Relics">
+      <button class="dock-btn" data-toggle-panel="achievements" title="Relics &amp; Achievements">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-        <span>Relics</span>
+        <span data-i18n="dockRelics">Relics</span>
       </button>
-      <button class="dock-btn is-active" data-toggle-panel="ai" title="Environment-Paired AI Companion (A)">
+      <button class="dock-btn is-active" data-toggle-panel="ai" title="Focus AI Chat (A)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-        <span>AI Chat</span>
+        <span data-i18n="dockAi">AI Chat</span>
       </button>
     </nav>
 
@@ -610,8 +796,111 @@
     <button id="btn-exit-zen" class="zen-exit-pill glass-panel hidden">Exit Zen Mode (Z)</button>
   </div>
 
+  <!-- FROSTED MAIN MENU OVERLAY HUB (Top-level stacking layer above workspace & pet) -->
+  <div id="main-menu-overlay" class="main-menu-overlay hidden" role="dialog" aria-modal="true" aria-label="Main Menu">
+    <div class="main-menu-card glass-panel">
+      <div class="menu-top-row">
+        <div class="menu-live-meta">
+          <span class="menu-clock" id="menu-live-clock">13:34</span>
+          <span class="menu-atmo-pill" id="menu-atmo-pill">Winter Night · Study</span>
+        </div>
+        <button id="btn-menu-close" class="panel-btn" type="button" title="Close Menu (Esc)" aria-label="Close Main Menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="menu-hero">
+        <h1 class="menu-brand-title" data-i18n="appName">Focus</h1>
+        <p class="menu-brand-sub" data-i18n="menuSubtitle">Living seasonal study sanctuary</p>
+        <button id="btn-menu-start" class="btn-primary menu-start-btn" type="button" data-i18n="startFocusing">Start Focusing</button>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-tile" data-menu-launch="timer" type="button">
+          <span class="menu-tile-ico" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2"></path><path d="M9 2h6"></path></svg>
+          </span>
+          <strong data-i18n="dockTimer">Timer</strong>
+          <span>Pomodoro · Deep · Flow</span>
+        </button>
+        <button class="menu-tile" data-menu-launch="music" type="button">
+          <span class="menu-tile-ico" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+          </span>
+          <strong data-i18n="dockMusic">Music</strong>
+          <span>Lo-Fi · Ambience · Audio</span>
+        </button>
+        <button class="menu-tile" data-menu-launch="dictionary" type="button">
+          <span class="menu-tile-ico" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          </span>
+          <strong data-i18n="dockDict">Dictionary</strong>
+          <span id="menu-tile-dict-sub">English · 繁體中文</span>
+        </button>
+        <button class="menu-tile" data-menu-launch="pet" type="button">
+          <span class="menu-tile-ico" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"></path></svg>
+          </span>
+          <strong data-i18n="dockPet">Pet</strong>
+          <span>Dog · Cat · Turtle · Parrot</span>
+        </button>
+        <button class="menu-tile" id="menu-tile-relics" data-menu-launch="achievements" type="button">
+          <span class="menu-tile-ico" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </span>
+          <strong data-i18n="dockRelics">Relics</strong>
+          <span id="menu-tile-relics-sub">Milestones &amp; Scene FX</span>
+        </button>
+        <button class="menu-tile" id="menu-tile-ai" data-menu-launch="ai" type="button">
+          <span class="menu-tile-ico" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </span>
+          <strong data-i18n="dockAi">AI Chat</strong>
+          <span id="menu-tile-ai-sub">OpenRouter Companion</span>
+        </button>
+        <button class="menu-tile" data-menu-launch="settings" type="button">
+          <span class="menu-tile-ico" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </span>
+          <strong data-i18n="openConfigure">Configure</strong>
+          <span>Language · AI · Smoothness</span>
+        </button>
+        <button class="menu-tile" data-menu-launch="changelog" type="button">
+          <span class="menu-tile-ico" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+          </span>
+          <strong data-i18n="openChangelog">Change Log</strong>
+          <span>v1.3.3 Release Notes</span>
+        </button>
+      </div>
+
+      <div class="menu-env-strip">
+        <div class="menu-env-group" id="menu-scene-pills">
+          <button class="chip-btn" data-menu-scene="cozy" type="button">Study</button>
+          <button class="chip-btn" data-menu-scene="lakeside" type="button">Lakeside</button>
+          <button class="chip-btn" data-menu-scene="zen" type="button">Zen</button>
+          <button class="chip-btn" data-menu-scene="observatory" type="button">Observatory</button>
+        </div>
+        <div class="menu-env-group" id="menu-season-pills">
+          <button class="chip-btn" data-menu-season="auto" type="button">Auto</button>
+          <button class="chip-btn" data-menu-season="spring" type="button">Spring</button>
+          <button class="chip-btn" data-menu-season="summer" type="button">Summer</button>
+          <button class="chip-btn" data-menu-season="autumn" type="button">Autumn</button>
+          <button class="chip-btn" data-menu-season="winter" type="button">Winter</button>
+        </div>
+        <div class="menu-env-group" id="menu-time-pills">
+          <button class="chip-btn" data-menu-time="auto" type="button">Auto</button>
+          <button class="chip-btn" data-menu-time="day" type="button">Day</button>
+          <button class="chip-btn" data-menu-time="dusk" type="button">Dusk</button>
+          <button class="chip-btn" data-menu-time="night" type="button">Night</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Deterministic classic scripts (works both over http://localhost and file://) -->
   <script defer src="js/storage.js"></script>
+  <script defer src="js/i18n.js"></script>
   <script defer src="js/theme-engine.js"></script>
   <script defer src="js/world/particles.js"></script>
   <script defer src="js/world/scenes.js"></script>
@@ -624,6 +913,7 @@
   <script defer src="js/ai-chat.js"></script>
   <script defer src="js/workspace.js"></script>
   <script defer src="js/pet.js"></script>
+  <script defer src="js/settings.js"></script>
   <script defer src="js/app.js"></script>
 </body>
 </html>

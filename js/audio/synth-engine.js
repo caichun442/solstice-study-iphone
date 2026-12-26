@@ -507,6 +507,9 @@
   // Crisp, charming SFX for World Props, Timer & Interactive Pets
   function playPropSound(type) {
     if (muted) return;
+    const settings = (Solstice.Storage && Solstice.Storage.load().settings) || {};
+    if (type === 'bell' && settings.bellEnabled === false) return;
+    if (type !== 'bell' && type !== 'unlock' && settings.sfxEnabled === false) return;
     ensureContext(function () {
       if (!ctx || ctx.state !== 'running') return;
       const now = ctx.currentTime;

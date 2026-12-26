@@ -1,7 +1,7 @@
 {
-  "name": "Solstice Study — Living Focus Sanctuary",
-  "short_name": "Solstice",
-  "description": "Tactile study timer with seasonal Day/Night living worlds, lo-fi soundscapes, bilingual English/Chinese dictionary, achievements, OpenRouter AI companion, and physics study pet.",
+  "name": "Focus — Study Timer",
+  "short_name": "Focus",
+  "description": "Tactile study timer with Main Menu, Configure Center, seasonal Day/Night living worlds, lo-fi soundscapes, Traditional Chinese bilingual dictionary, achievements, optional AI companion, and physics study pet.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -336,6 +336,7 @@
 
   Solstice.ThemeEngine = {
     init: init,
+    refresh: function () { return applyAtmosphere(true); },
     getAtmosphere: function () { return currentAtmosphere || computeAtmosphere(); },
     setScene: setScene,
     setSeasonMode: setSeasonMode,

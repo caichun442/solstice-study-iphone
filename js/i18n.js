@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Focus — Internationalization (UI Languages, Dictionary Languages & Changelog)
+   Default Dictionary Translation Language: Traditional Chinese (zh-TW)
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const Solstice = (global.Solstice = global.Solstice || {});
+
+  const DICT_LANGUAGES = [
+    { code: 'zh-TW', short: '繁體中文', label: '繁體中文 (Traditional Chinese)', tag: '繁體中文釋義', gtx: 'zh-TW', mm: 'zh-TW' },
+    { code: 'zh-CN', short: '简体中文', label: '简体中文 (Simplified Chinese)',  tag: '简体中文释义', gtx: 'zh-CN', mm: 'zh-CN' },
+    { code: 'ja',    short: '日本語',   label: '日本語 (Japanese)',              tag: '日本語訳',     gtx: 'ja',    mm: 'ja' },
+    { code: 'ko',    short: '한국어',   label: '한국어 (Korean)',                tag: '한국어 뜻',    gtx: 'ko',    mm: 'ko' },
+    { code: 'es',    short: 'Español',  label: 'Español (Spanish)',              tag: 'Significado',  gtx: 'es',    mm: 'es' },
+    { code: 'fr',    short: 'Français', label: 'Français (French)',              tag: 'Traduction',   gtx: 'fr',    mm: 'fr' },
+    { code: 'de',    short: 'Deutsch',  label: 'Deutsch (German)',               tag: 'Bedeutung',    gtx: 'de',    mm: 'de' },
+    { code: 'none',  short: 'English',  label: 'English Only',                   tag: '',             gtx: '',      mm: '' }
+  ];
+
+  const UI_STRINGS = {
+    en: {
+      appName: 'Focus',
+      appTitle: 'Focus — Study Timer',
+      menuSubtitle: 'Living seasonal study sanctuary',
+      startFocusing: 'Start Focusing',
+      dockTimer: 'Timer',
+      dockMusic: 'Music',
+      dockDict: 'Dictionary',
+      dockPet: 'Pet',
+      dockRelics: 'Relics',
+      dockAi: 'AI Chat',
+      panelDict: 'Dictionary',
+      panelMusic: 'Sound Deck',
+      panelPet: 'Study Pet',
+      panelRelics: 'Chronicle & Relics',
+      panelAi: 'Focus AI',
+      panelSettings: 'Configure',
+      beginFocus: 'Begin Focus',
+      pause: 'Pause',
+      resume: 'Resume',
+      sceneStudy: 'Study',
+      sceneLakeside: 'Lakeside',
+      sceneZen: 'Zen',
+      sceneObservatory: 'Observatory',
+      seasonAuto: 'Auto',
+      seasonSpring: 'Spring',
+      seasonSummer: 'Summer',
+      seasonAutumn: 'Autumn',
+      seasonWinter: 'Winter',
+      timeAuto: 'Auto',
+      timeDay: 'Day',
+      timeDusk: 'Dusk',
+      timeNight: 'Night',
+      aiDisabledTag: 'Disabled in Configure',
+      openConfigure: 'Configure',
+      openChangelog: 'Change Log'
+    },
+    'zh-TW': {
+      appName: '專注',
+      appTitle: '專注 — 學習計時器',
+      menuSubtitle: '四季光影與互動學習空間',
+      startFocusing: '開始專注',
+      dockTimer: '計時器',
+      dockMusic: '音樂',
+      dockDict: '字典',
+      dockPet: '寵物',
+      dockRelics: '成就',
+      dockAi: 'AI 對話',
+      panelDict: '字典',
+      panelMusic: '音樂與白噪音',
+      panelPet: '學習寵物',
+      panelRelics: '成就與場景收藏',
+      panelAi: 'Focus AI',
+      panelSettings: '設定',
+      beginFocus: '開始專注',
+      pause: '暫停',
+      resume: '繼續',
+      sceneStudy: '書房',
+      sceneLakeside: '湖畔',
+      sceneZen: '禪院',
+      sceneObservatory: '天文台',
+      seasonAuto: '自動',
+      seasonSpring: '春',
+      seasonSummer: '夏',
+      seasonAutumn: '秋',
+      seasonWinter: '冬',
+      timeAuto: '自動',
+      timeDay: '白天',
+      timeDusk: '黃昏',
+      timeNight: '夜晚',
+      aiDisabledTag: '已於設定中停用',
+      openConfigure: '系統設定',
+      openChangelog: '更新日誌'
+    },
+    'zh-CN': {
+      appName: '专注',
+      appTitle: '专注 — 学习计时器',
+      menuSubtitle: '四季光影与互动学习空间',
+      startFocusing: '开始专注',
+      dockTimer: '计时器',
+      dockMusic: '音乐',
+      dockDict: '字典',
+      dockPet: '宠物',
+      dockRelics: '成就',
+      dockAi: 'AI 对话',
+      panelDict: '字典',
+      panelMusic: '音乐与白噪音',
+      panelPet: '学习宠物',
+      panelRelics: '成就与场景收藏',
+      panelAi: 'Focus AI',
+      panelSettings: '设置',
+      beginFocus: '开始专注',
+      pause: '暂停',
+      resume: '继续',
+      sceneStudy: '书房',
+      sceneLakeside: '湖畔',
+      sceneZen: '禅院',
+      sceneObservatory: '天文台',
+      seasonAuto: '自动',
+      seasonSpring: '春',
+      seasonSummer: '夏',
+      seasonAutumn: '秋',
+      seasonWinter: '冬',
+      timeAuto: '自动',
+      timeDay: '白天',
+      timeDusk: '黄昏',
+      timeNight: '夜晚',
+      aiDisabledTag: '已在设置中停用',
+      openConfigure: '系统设置',
+      openChangelog: '更新日志'
+    }
+  };
+
+  const CHANGELOG = [
+    {
+      version: 'v1.3.3',
+      date: '2026-12-26',
+      tag: 'Feature',
+      title: 'Disable Achievements & Relics Toggle',
+      items: [
+        'Added an "Enable Achievements & Relics" switch in Configure -> General to completely disable and hide the Chronicle & Relics panel, dock icon, unlock toast popups, XP/streak badges on the Timer, and living scene relics.',
+        'Re-enabling the switch restores all saved progress intact.'
+      ]
+    },
+    {
+      version: 'v1.3.2',
+      date: '2026-12-26',
+      tag: 'PC Build',
+      title: 'Rebuilt Windows PC .exe with Live Web Sync & No-Cache Loading',
+      items: [
+        'Recompiled standalone SolsticeStudy.exe embedding all v1.3.x features (Main Menu, Configure Menu, Traditional Chinese Dictionary, Disable AI Chat, and Silky Smooth Motion).',
+        'Updated PC desktop server (server.go) to serve adjacent local web/ files live when present (with full standalone embedded fallback) and strict no-store headers to prevent stale WebView2 caching.'
+      ]
+    },
+    {
+      version: 'v1.3.1',
+      date: '2026-12-26',
+      tag: 'Bug Fix',
+      title: 'Main Menu Compositor, Icon & Interaction Fixes',
+      items: [
+        'Fixed Main Menu stacking and ghost blurred panel artifacts by moving the overlay to top-level z-index 90, removing nested backdrop-filter, and cleanly hiding workspace chrome while the menu is open.',
+        'Replaced inconsistent Unicode emojis on all 8 Main Menu tiles with crisp inline SVG icons inside tinted badges.',
+        'Fixed Main Menu open/close timeout race conditions, Zen Mode conflicts, and accidental pet grabbing underneath the menu.',
+        'Fixed Dictionary header language selector wrapping by using compact single-line language labels (e.g. 繁體中文).',
+        'Fixed mobile Main Menu overlap so the roaming Study Pet stays dimmed behind the menu card.'
+      ]
+    },
+    {
+      version: 'v1.3.0',
+      date: '2026-12-26',
+      tag: 'Major',
+      title: 'Main Menu, Configure Center, Traditional Chinese Dictionary & Silky Motion',
+      items: [
+        'Added a frosted-glass Main Menu hub with live clock, quick tool launcher, and instant atmosphere preview.',
+        'Added a centralized Configure Menu controlling language, AI Chat toggle, timer defaults, audio, glass texture, motion smoothness, and pet visibility.',
+        'Added a dedicated Disable / Enable AI Chat switch that cleanly hides AI chat, shortcuts, and dictionary AI buttons.',
+        'Simplified app branding to "Focus" and renamed "Lexicon" to "Dictionary".',
+        'Set Dictionary explanations to Traditional Chinese (繁體中文) by default with a multi-language target selector (zh-TW, zh-CN, JA, KO, ES, FR, DE, English-only).',
+        'Upgraded motion smoothness: frame-interpolated sky & atmosphere transitions, rAF-batched specular lighting, smooth pet velocity/turning/spring-grabbing, and refined spring panel curves.',
+        'Added this built-in Change Log viewer and CHANGELOG.md.'
+      ]
+    },
+    {
+      version: 'v1.2.0',
+      date: '2026-12-25',
+      tag: 'Cloud & PC',
+      title: 'iPhone Mobile PWA & Standalone Windows PC Executable',
+      items: [
+        'Packaged standalone Windows desktop executable (SolsticeStudy.exe) with embedded WebView2 server.',
+        'Added iPhone & mobile PWA support (manifest, custom icons, offline service worker, collapsible mobile atmosphere drawer, and safe-area insets).'
+      ]
+    },
+    {
+      version: 'v1.1.0',
+      date: '2026-12-25',
+      tag: 'Major',
+      title: 'Audio Overhaul, Bilingual Dictionary, Resizable Widgets & Physics Pet',
+      items: [
+        'Rebuilt Web Audio synthesizer with DynamicsCompressorNode, async resume, louder Lo-Fi beats, and instant Ambience controls.',
+        'Added automatic Chinese definitions in Dictionary, Vocab Vault, and 3D Flashcards.',
+        'Added 8-direction edge & corner resizing with saved dimensions and fluid timer scaling on every floating widget.',
+        'Added physics-driven roaming Study Pet (Dog, Cat, Turtle, Parrot) with gravity, petting, feeding, weight gain (never thin), and species-accurate fear of heights.'
+      ]
+    },
+    {
+      version: 'v1.0.0',
+      date: '2026-12-25',
+      tag: 'Genesis',
+      title: 'Initial Focus Sanctuary Release',
+      items: [
+        'Launched frosted-glass fine-grain design system with 4 seasonal Day/Dusk/Night living Canvas worlds and click-anywhere interactions.',
+        'Built drift-resistant Pomodoro/Deep/Custom/Flow timer, 22 achievements & 6 living scene relics, Sound Deck, and environment-paired OpenRouter AI companion.'
+      ]
+    }
+  ];
+
+  function getUiLang() {
+    const s = Solstice.Storage.load().settings;
+    return (s && UI_STRINGS[s.uiLang]) ? s.uiLang : 'en';
+  }
+
+  function t(key) {
+    const lang = getUiLang();
+    return (UI_STRINGS[lang] && UI_STRINGS[lang][key]) || UI_STRINGS.en[key] || key;
+  }
+
+  function getDictLangConfig(code) {
+    const chosen = code || (Solstice.Storage.load().settings && Solstice.Storage.load().settings.dictLang) || 'zh-TW';
+    return DICT_LANGUAGES.find(function (l) { return l.code === chosen; }) || DICT_LANGUAGES[0];
+  }
+
+  function applyUiStrings() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      const key = el.dataset.i18n;
+      const val = t(key);
+      if (val) el.textContent = val;
+    });
+    if (document.title.indexOf('·') === -1) {
+      document.title = t('appTitle');
+    }
+    const lang = getUiLang();
+    document.documentElement.lang = lang === 'en' ? 'en' : lang;
+  }
+
+  Solstice.I18n = {
+    DICT_LANGUAGES: DICT_LANGUAGES,
+    CHANGELOG: CHANGELOG,
+    t: t,
+    getUiLang: getUiLang,
+    getDictLangConfig: getDictLangConfig,
+    applyUiStrings: applyUiStrings
+  };
+})(window);

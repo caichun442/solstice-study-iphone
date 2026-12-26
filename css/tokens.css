@@ -9,15 +9,16 @@
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  /* Geometry & Motion */
+  /* Geometry & Silky Motion Curves */
   --radius-xl: 24px;
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-sm: 8px;
   --radius-pill: 999px;
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  --theme-transition: 0.65s var(--ease-smooth);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --theme-transition: 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  --panel-transition: 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Atmosphere defaults (Winter Night · Cozy Study) */
   --glass-bg: rgba(18, 22, 34, 0.56);
@@ -100,6 +101,14 @@ button, input, textarea, select {
 
 .hidden {
   display: none !important;
+}
+
+/* Reduced motion mode controlled via Configure Menu */
+html[data-smoothness="reduced"] *,
+html[data-smoothness="reduced"] *::before,
+html[data-smoothness="reduced"] *::after {
+  transition-duration: 0.08s !important;
+  animation-duration: 0.08s !important;
 }
 
 /* Custom sleek scrollbars */

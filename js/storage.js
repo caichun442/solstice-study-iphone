@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Solstice Study — Persistence (localStorage + IndexedDB for Local Audio)
+   Focus — Persistence (localStorage + IndexedDB for Local Audio)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -26,6 +26,20 @@
   const STORE_NAME = 'tracks';
 
   const DEFAULT_STATE = {
+    settings: {
+      uiLang: 'en',              // 'en' | 'zh-TW' | 'zh-CN'
+      dictLang: 'zh-TW',         // Default: Traditional Chinese (繁體中文)
+      aiEnabled: true,           // Master switch to completely enable/disable AI Chat
+      achievementsEnabled: true, // Master switch to completely enable/disable Achievements & Relics
+      showMainMenuOnStart: true, // Show frosted Main Menu on startup
+      smoothness: 'ultra',       // 'ultra' | 'standard' | 'reduced'
+      glassBlur: 24,             // px
+      grainOpacity: 0.09,        // 0..0.20
+      parallax: 1.0,             // 0..1.5
+      sfxEnabled: true,          // Prop & Pet sound effects
+      bellEnabled: true,         // Timer completion singing bowl
+      autoAdvance: false         // Auto-advance Focus <-> Break
+    },
     atmosphere: {
       scene: 'cozy',
       seasonMode: 'auto',
@@ -38,6 +52,11 @@
     timer: {
       mode: 'pomodoro',
       phase: 'focus',
+      pomoMins: 25,
+      shortBreakMins: 5,
+      longBreakMins: 15,
+      deepMins: 50,
+      deepBreakMins: 10,
       customFocusMins: 25,
       customBreakMins: 5,
       goal: '',
@@ -72,7 +91,7 @@
       history: []
     },
     audio: {
-      masterVolume: 0.75,
+      masterVolume: 0.8,
       muted: false,
       lofiEnabled: false,
       lofiPreset: 'rhodes',
@@ -182,20 +201,15 @@
       } else {
         global.localStorage.removeItem(API_KEY_STORAGE);
       }
-    } catch (e) {
-      // Ignore
-    }
+    } catch (e) {}
   }
 
   function clearApiKey() {
     try {
       global.localStorage.removeItem(API_KEY_STORAGE);
-    } catch (e) {
-      // Ignore
-    }
+    } catch (e) {}
   }
 
-  // IndexedDB Audio Store (persists user-uploaded local MP3/WAV/OGG tracks)
   function openAudioDB() {
     return new Promise(function (resolve, reject) {
       if (!global.indexedDB) {
@@ -209,12 +223,8 @@
           db.createObjectStore(STORE_NAME, { keyPath: 'id' });
         }
       };
-      req.onsuccess = function () {
-        resolve(req.result);
-      };
-      req.onerror = function () {
-        reject(req.error || new Error('IndexedDB error'));
-      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error || new Error('IndexedDB error')); };
     });
   }
 
@@ -241,9 +251,7 @@
           };
           req.onerror = function () { reject(req.error); };
         });
-      }).catch(function () {
-        return [];
-      });
+      }).catch(function () { return []; });
     },
     deleteTrack: function (id) {
       return openAudioDB().then(function (db) {

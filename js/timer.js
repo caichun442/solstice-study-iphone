@@ -30,8 +30,15 @@
       if (p === 'short') return Math.max(1, tState.customBreakMins || 5) * 60;
       return Math.max(1, (tState.customBreakMins || 5) * 3) * 60;
     }
-    const preset = MODE_PRESETS[m] || MODE_PRESETS.pomodoro;
-    return (preset[p] || 25) * 60;
+    if (m === 'deep') {
+      if (p === 'focus') return Math.max(5, tState.deepMins || 50) * 60;
+      if (p === 'short') return Math.max(1, tState.deepBreakMins || 10) * 60;
+      return Math.max(5, (tState.deepBreakMins || 10) * 2) * 60;
+    }
+    // Pomodoro defaults customizable in Configure Menu
+    if (p === 'focus') return Math.max(1, tState.pomoMins || 25) * 60;
+    if (p === 'short') return Math.max(1, tState.shortBreakMins || 5) * 60;
+    return Math.max(1, tState.longBreakMins || 15) * 60;
   }
 
   function formatMMSS(sec) {
@@ -82,7 +89,8 @@
       ringEl.style.strokeDashoffset = String(offset);
     }
 
-    document.title = isRunning ? (text + ' · Solstice Study') : 'Solstice Study — Living Focus Sanctuary';
+    const baseTitle = Solstice.I18n ? Solstice.I18n.t('appTitle') : 'Focus — Study Timer';
+    document.title = isRunning ? (text + ' · Focus') : baseTitle;
   }
 
   function tick() {
@@ -226,9 +234,12 @@
     elapsedStopwatch = 0;
 
     if (mode !== 'stopwatch') {
-      // Gently advance to break after focus, or back to focus after break
       if (phase === 'focus') setPhase('short');
       else setPhase('focus');
+      const settings = Solstice.Storage.load().settings || {};
+      if (completedNaturally && settings.autoAdvance) {
+        start();
+      }
     } else {
       updateDisplay();
     }

@@ -1,0 +1,38 @@
+# Change Log — Focus Study Timer
+
+All notable updates and bug fixes to Focus (formerly Solstice Study) are documented here.
+
+## v1.3.3 — 2026-12-26
+- **Disable Achievements & Relics Switch:** Added a master toggle in **Configure → General** to completely hide the Achievements/Relics panel, dock icon, timer XP/streak badges, living scene relics, and achievement toast popups (re-enabling restores all saved progress intact).
+
+## v1.3.2 — 2026-12-26 (PC Build)
+- **Standalone PC `.exe` Rebuild:** Recompiled `SolsticeStudy.exe` with the latest Focus v1.3.x interface, Main Menu, Configure Menu, Traditional Chinese Dictionary, Disable AI Chat switch, and silky motion upgrades.
+- **Live Local Web Sync + No-Cache Headers:** Updated `server.go` so `SolsticeStudy.exe` automatically serves the adjacent `web/` folder live when present (falling back to the embedded bundle when run standalone) and disables WebView2 caching (`no-store`).
+
+## v1.3.1 — 2026-12-26 (Bug Fix)
+- **Main Menu Stacking & Ghost Blur Fix:** Moved `#main-menu-overlay` directly under `<body>` (`z-index: 90`), removed nested `backdrop-filter` compositor blur glitches, and cleanly hid workspace panels while the Main Menu is open.
+- **Crisp SVG Menu Icons:** Replaced broken/inconsistent Unicode emojis on all 8 Main Menu launch tiles with sharp inline SVG icons in rounded badges.
+- **Menu Race Condition & Pet Bleed Fix:** Cleared pending close timers on rapid toggles, cleanly exited Zen Mode when opening the menu, disabled click ripples on the menu card, and blocked pet hover/grab interception while the menu is open.
+- **Mobile & Header Polish:** Dimmed the Study Pet behind the mobile Main Menu card and shortened inline Dictionary language labels (`繁體中文`) to stay cleanly on one line.
+
+## v1.3.0 — 2026-12-26
+- **Main Menu Hub:** Added a serene frosted-glass Main Menu overlay on startup (and via the top-bar menu button) with a live clock, atmosphere preview strip, and quick tiles for every studio tool.
+- **Configure Menu (`⚙`):** Added a unified settings center covering UI & Dictionary languages, AI Chat toggle, timer durations, audio/SFX preferences, frosted glass blur/grain sliders, smoothness presets, pet toggle, and layout reset.
+- **Disable AI Chat Function:** Added a master switch in Configure (and Main Menu) to completely disable and hide the AI Chat panel, dock button, keyboard shortcut, and dictionary AI deep-dive buttons.
+- **Simple Naming & Dictionary Rename:** Simplified app branding to **Focus** / **Timer**, and renamed **Lexicon** to **Dictionary**.
+- **Traditional Chinese Default & Language Selector:** Set Dictionary explanations to **Traditional Chinese (`繁體中文` / `zh-TW`)** by default, with a live selector for Traditional Chinese, Simplified Chinese, Japanese, Korean, Spanish, French, German, or English-only.
+- **Silky-Smooth Motion Overhaul:** Added smooth frame-by-frame RGB sky/atmosphere color interpolation in the Canvas world, `requestAnimationFrame`-batched specular glass lighting, eased velocity/turn/spring-grab physics for the Study Pet, and refined cubic-bezier spring curves across panels and controls.
+- **Change Log:** Added in-app Change Log viewer inside Configure & Main Menu plus this `CHANGELOG.md`.
+
+## v1.2.0 — 2026-12-25
+- **iPhone & Mobile PWA:** Added PWA manifest, custom icons, offline service worker, collapsible mobile atmosphere drawer, and safe-area insets.
+- **Windows PC Desktop App:** Packaged standalone single-file `SolsticeStudy.exe` using Go + WebView2.
+
+## v1.1.0 — 2026-12-25
+- **Web Audio Overhaul:** Added master `DynamicsCompressorNode`, reliable async `AudioContext.resume()`, balanced louder Lo-Fi beats & 6 ambient channels, and instant Ambience toggle.
+- **Bilingual Dictionary:** Added automatic Chinese definitions in lookup cards, Vocab Vault, and 3D Flashcards.
+- **8-Direction Resizable Widgets:** Added edge and corner resize handles with persisted dimensions and container-query timer scaling.
+- **Physics Study Pet:** Added interactive Dog, Cat, Turtle, and Parrot with 2D gravity, petting, food tossing, weight gain (never thin), and species-accurate height fear.
+
+## v1.0.0 — 2026-12-25
+- Initial release with tactile frosted-glass UI, 4 seasonal Day/Dusk/Night living Canvas scenes, click-anywhere interactivity, Pomodoro/Deep/Custom/Flow timer, 22 achievements & 6 living relics, all-in-one Sound Deck, and environment-paired OpenRouter AI companion.

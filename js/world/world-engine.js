@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Solstice Study — World Engine (60fps High-DPI Canvas + Click-Anywhere)
+   Focus — World Engine (Silky 60-120fps Canvas + Smooth Sky Color Lerp)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -18,11 +18,39 @@
   let pointerNormY = 0;
   let smoothPx = 0;
   let smoothPy = 0;
+  let smoothSky = null; // Smoothly interpolated RGB triplets for sky[0..2]
   let isDraggingWorld = false;
   let lastDragX = 0;
   let lastDragY = 0;
   let dragDistance = 0;
   let lastFrame = performance.now();
+
+  function hexToRgb(hex) {
+    const clean = String(hex || '#132038').replace('#', '');
+    const n = parseInt(clean, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function rgbToCss(rgb) {
+    return 'rgb(' + Math.round(rgb[0]) + ',' + Math.round(rgb[1]) + ',' + Math.round(rgb[2]) + ')';
+  }
+
+  function updateSmoothSky(targetSkyHexes, dt) {
+    const targets = targetSkyHexes.map(hexToRgb);
+    if (!smoothSky) {
+      smoothSky = targets;
+    } else {
+      const settings = Solstice.Storage.load().settings || {};
+      const rate = settings.smoothness === 'reduced' ? 25 : (settings.smoothness === 'standard' ? 7.5 : 4.6);
+      const alpha = 1 - Math.exp(-rate * dt);
+      for (let i = 0; i < 3; i++) {
+        smoothSky[i][0] += (targets[i][0] - smoothSky[i][0]) * alpha;
+        smoothSky[i][1] += (targets[i][1] - smoothSky[i][1]) * alpha;
+        smoothSky[i][2] += (targets[i][2] - smoothSky[i][2]) * alpha;
+      }
+    }
+    return [rgbToCss(smoothSky[0]), rgbToCss(smoothSky[1]), rgbToCss(smoothSky[2])];
+  }
 
   function resize() {
     if (!canvas) return;
@@ -39,20 +67,17 @@
 
   function getActiveRelics() {
     const state = Solstice.Storage.load();
+    if (state.settings && state.settings.achievementsEnabled === false) return [];
     return (state.achievements && state.achievements.activeRelics) || [];
   }
 
   function findHitProp(x, y) {
-    // Check specific props before large subtle water zones
     let subtleMatch = null;
     for (let i = 0; i < activeProps.length; i++) {
       const p = activeProps[i];
       if (Math.hypot(x - p.x, y - p.y) <= p.r) {
-        if (p.subtle) {
-          subtleMatch = p;
-        } else {
-          return p;
-        }
+        if (p.subtle) subtleMatch = p;
+        else return p;
       }
     }
     return subtleMatch;
@@ -73,6 +98,14 @@
     }
   }
 
+  function playSfxIfEnabled(soundName) {
+    const settings = Solstice.Storage.load().settings || {};
+    if (settings.sfxEnabled === false) return;
+    if (Solstice.SynthEngine && Solstice.SynthEngine.playPropSound) {
+      Solstice.SynthEngine.playPropSound(soundName);
+    }
+  }
+
   function handleWorldClick(x, y) {
     const atmo = Solstice.ThemeEngine.getAtmosphere();
     const hit = findHitProp(x, y);
@@ -86,7 +119,6 @@
       return;
     }
 
-    // Clicked open sky or anywhere else in the environment!
     const isNightOrObs = atmo.time === 'night' || atmo.scene === 'observatory';
     particles.spawnClickBurst(x, y, atmo.accentHex, { count: 14 });
     if (isNightOrObs && y < height * 0.65) {
@@ -100,9 +132,7 @@
       if (hintTextEl) hintTextEl.textContent = 'Seasonal breeze shimmered';
     }
 
-    if (Solstice.SynthEngine && Solstice.SynthEngine.playPropSound) {
-      Solstice.SynthEngine.playPropSound(isNightOrObs ? 'chime' : 'water');
-    }
+    playSfxIfEnabled(isNightOrObs ? 'chime' : 'water');
 
     global.dispatchEvent(new CustomEvent('solstice:world-interact', {
       detail: { kind: 'sky', propId: 'open-sky' }
@@ -117,20 +147,26 @@
   }
 
   function frame(now) {
-    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
     lastFrame = now;
     const nowSec = now / 1000;
 
-    smoothPx += (pointerNormX - smoothPx) * Math.min(1, dt * 4);
-    smoothPy += (pointerNormY - smoothPy) * Math.min(1, dt * 4);
+    const settings = Solstice.Storage.load().settings || {};
+    const parallaxScale = settings.smoothness === 'reduced' ? 0 : (settings.parallax !== undefined ? settings.parallax : 1.0);
+    const damp = 1 - Math.exp(-5.4 * dt);
 
-    const atmo = Solstice.ThemeEngine.getAtmosphere();
+    smoothPx += (pointerNormX * parallaxScale - smoothPx) * damp;
+    smoothPy += (pointerNormY * parallaxScale - smoothPy) * damp;
+
+    const rawAtmo = Solstice.ThemeEngine.getAtmosphere();
+    const interpolatedSky = updateSmoothSky(rawAtmo.sky, dt);
+    const atmo = Object.assign({}, rawAtmo, { sky: interpolatedSky });
     const activeRelics = getActiveRelics();
 
     Solstice.Scenes.updatePropPhysics(dt);
     particles.update(dt, activeRelics);
 
-    // 1. Sky & celestials
+    // 1. Sky & celestials with silky interpolated gradient
     Solstice.Scenes.drawSkyAndCelestials(ctx, width, height, atmo, nowSec, smoothPx, smoothPy);
 
     // 2. Scene architecture & props
@@ -176,26 +212,17 @@
     particles.setAtmosphere(initial.season, initial.time);
 
     global.addEventListener('resize', resize);
-    global.addEventListener('orientationchange', function () {
-      setTimeout(resize, 160);
-    });
-    if (global.visualViewport) {
-      global.visualViewport.addEventListener('resize', function () {
-        if (!document.body.classList.contains('is-keyboard-open')) resize();
-      });
-    }
     global.addEventListener('solstice:atmosphere-change', function (e) {
       if (e.detail && particles) {
         particles.setAtmosphere(e.detail.season, e.detail.time);
       }
     });
 
-    // Global gentle parallax even when hovering over glass panels
     global.addEventListener('pointermove', function (e) {
       pointerNormX = (e.clientX / Math.max(1, width) - 0.5) * 2;
       pointerNormY = (e.clientY / Math.max(1, height) - 0.5) * 2;
 
-      if (e.pointerType !== 'touch' && e.target === canvas) {
+      if (e.target === canvas) {
         updateTooltip(e.clientX, e.clientY);
       } else if (tooltipEl) {
         tooltipEl.classList.remove('is-visible');
@@ -230,10 +257,6 @@
           detail: { kind: 'breeze', propId: 'drag-breeze' }
         }));
       }
-    });
-
-    global.addEventListener('pointercancel', function () {
-      isDraggingWorld = false;
     });
 
     lastFrame = performance.now();

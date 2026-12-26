@@ -85,6 +85,7 @@
 
   function evaluateAll() {
     const state = Solstice.Storage.load();
+    if (state.settings && state.settings.achievementsEnabled === false) return;
     const s = state.stats;
     const ach = state.achievements;
     let newlyUnlocked = [];

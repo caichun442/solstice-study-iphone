@@ -93,6 +93,9 @@
     vx: 0,
     vy: 0,
     dir: 1,
+    visualDir: 1,
+    grabTargetX: 620,
+    grabTargetY: 660,
     grounded: true,
     onPlatformId: null,
     state: 'idle', // 'idle' | 'walk' | 'grabbed' | 'falling' | 'eat' | 'petted'
@@ -357,9 +360,12 @@
     pet.speechTimer = Math.max(0, pet.speechTimer - dt);
     pet.fearSfxCooldown = Math.max(0, pet.fearSfxCooldown - dt);
 
-    // Elastic squash-and-stretch recovery
-    pet.squashX += (1 - pet.squashX) * Math.min(1, dt * 11);
-    pet.squashY += (1 - pet.squashY) * Math.min(1, dt * 11);
+    // Elastic squash-and-stretch + silky horizontal facing turn interpolation
+    const smoothRate = 1 - Math.exp(-13 * dt);
+    pet.squashX += (1 - pet.squashX) * smoothRate;
+    pet.squashY += (1 - pet.squashY) * smoothRate;
+    pet.visualDir += (pet.dir - pet.visualDir) * (1 - Math.exp(-14 * dt));
+    if (Math.abs(pet.visualDir) < 0.08) pet.visualDir = pet.dir >= 0 ? 0.08 : -0.08;
 
     // Gentle passive digestion (fullness slowly decreases; weight NEVER goes below 1.0!)
     uiSyncTimer += dt;
@@ -433,6 +439,11 @@
       pet.state = 'grabbed';
       pet.grounded = false;
       pet.onPlatformId = null;
+
+      // Spring-damped cursor follow for buttery-smooth grab feel
+      const follow = 1 - Math.exp(-24 * dt);
+      pet.x += (pet.grabTargetX - pet.x) * follow;
+      pet.y += (pet.grabTargetY - pet.y) * follow;
 
       // Damped spring pendulum angle from horizontal hand swing
       const spring = -22 * pet.pendulumAngle - 4.8 * pet.pendulumVel;
@@ -597,6 +608,7 @@
       }
     }
 
+    const velEase = 1 - Math.exp(-9.5 * dt);
     if (targetFood) {
       const dx = targetFood.x - pet.x;
       if (Math.abs(dx) < 28 && targetFood.grounded) {
@@ -606,7 +618,8 @@
       } else {
         pet.state = 'walk';
         pet.dir = dx >= 0 ? 1 : -1;
-        pet.vx = pet.dir * moveSpeed * 1.25;
+        const targetVx = pet.dir * moveSpeed * 1.25;
+        pet.vx += (targetVx - pet.vx) * velEase;
         pet.x += pet.vx * dt;
         pet.walkPhase += dt * (8 + speedScale * 5);
       }
@@ -633,7 +646,8 @@
       } else {
         pet.state = 'walk';
         pet.dir = dx >= 0 ? 1 : -1;
-        pet.vx = pet.dir * moveSpeed * 1.3;
+        const targetVx = pet.dir * moveSpeed * 1.3;
+        pet.vx += (targetVx - pet.vx) * velEase;
         pet.x += pet.vx * dt;
         pet.walkPhase += dt * (9 + speedScale * 5);
       }
@@ -642,7 +656,6 @@
       if (pet.stateTimer <= 0) {
         if (pet.state === 'walk') {
           pet.state = 'idle';
-          pet.vx = 0;
           pet.stateTimer = 1.6 + Math.random() * 2.8;
         } else {
           pet.state = 'walk';
@@ -650,11 +663,15 @@
           pet.stateTimer = 1.8 + Math.random() * 3.4;
         }
       }
-      if (pet.state === 'walk') {
-        pet.vx = pet.dir * moveSpeed;
-        pet.x += pet.vx * dt;
-        pet.walkPhase += dt * (6 + speedScale * 4);
+      const targetVx = pet.state === 'walk' ? (pet.dir * moveSpeed) : 0;
+      pet.vx += (targetVx - pet.vx) * velEase;
+      pet.x += pet.vx * dt;
+      if (Math.abs(pet.vx) > 6) {
+        pet.walkPhase += dt * (4 + (Math.abs(pet.vx) / Math.max(20, moveSpeed)) * 6);
       }
+    } else {
+      pet.vx *= Math.pow(0.08, dt);
+      pet.x += pet.vx * dt;
     }
 
     // Clamp to viewport floor edges (or gently walk along widget platform top)
@@ -697,7 +714,7 @@
     ctx.save();
     ctx.translate(pet.x + fearShakeX, pet.y - waddleBob);
     ctx.rotate(pet.pendulumAngle);
-    ctx.scale(pet.dir * pet.squashX, pet.squashY);
+    ctx.scale(pet.visualDir * pet.squashX, pet.squashY);
 
     // Subtle warm glow while being petted
     if (pet.pettingGlow > 0.05) {
@@ -1147,6 +1164,7 @@
   function bindGlobalPetPointer() {
     document.addEventListener('pointerdown', function (e) {
       if (e.button !== 0) return;
+      if (document.body.classList.contains('is-menu-open')) return;
       // Never hijack clicks inside form inputs or active buttons
       if (e.target.closest('button, input, textarea, select, a, .resize-handle')) return;
       if (!isPointOnPet(e.clientX, e.clientY)) return;
@@ -1165,6 +1183,10 @@
 
     document.addEventListener('pointermove', function (e) {
       if (!pointerDownOnPet || e.pointerId !== activePointerId) {
+        if (document.body.classList.contains('is-menu-open')) {
+          if (document.body.style.cursor === 'grab') document.body.style.cursor = '';
+          return;
+        }
         // Gentle hover cursor cue when hovering directly over pet
         if (!e.target.closest('button, input, textarea, select, .resize-handle') && isPointOnPet(e.clientX, e.clientY)) {
           document.body.style.cursor = 'grab';
@@ -1182,18 +1204,20 @@
       // Lifting upward or dragging away starts Grabbing; gentle side-to-side rubbing on pet is Petting!
       if (!isGrabbing && (liftDelta > 16 || totalDist > 34)) {
         isGrabbing = true;
+        pet.grabTargetX = pet.x;
+        pet.grabTargetY = pet.y;
         document.body.style.cursor = 'grabbing';
         pet.grounded = false;
         pet.onPlatformId = null;
       }
 
       if (isGrabbing) {
-        pet.x = Math.max(30, Math.min(width - 30, e.clientX));
-        pet.y = Math.max(76, Math.min(getFloorY(), e.clientY + 18));
+        pet.grabTargetX = Math.max(30, Math.min(width - 30, e.clientX));
+        pet.grabTargetY = Math.max(76, Math.min(getFloorY(), e.clientY + 18));
         if (Math.abs(dx) > 1.5) pet.dir = dx > 0 ? 1 : -1;
-        pet.pendulumVel += -dx * 0.14;
-        throwVx = throwVx * 0.55 + (dx * 42) * 0.45;
-        throwVy = throwVy * 0.55 + (dy * 42) * 0.45;
+        pet.pendulumVel += -dx * 0.12;
+        throwVx = throwVx * 0.58 + (dx * 40) * 0.42;
+        throwVy = throwVy * 0.58 + (dy * 40) * 0.42;
       } else {
         rubDistance += Math.hypot(dx, dy);
         if (rubDistance > 14) {

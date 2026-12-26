@@ -1,19 +1,20 @@
 /* ==========================================================================
-   Solstice Study — Fancy Bilingual Editorial Dictionary, Vocab Vault & Flashcards
-   English + Automatic Chinese Explanations (中文释义), Audio & 3D Flashcards
+   Focus — Editorial Dictionary, Vocab Vault & 3D Flashcards
+   Default Translation Language: Traditional Chinese (繁體中文 / zh-TW)
+   Supports switching target language live & respects Disable AI Chat setting
    ========================================================================== */
 (function (global) {
   'use strict';
 
   const Solstice = (global.Solstice = global.Solstice || {});
 
-  // Curated bilingual offline Word of the Day & Literary Lexicon
+  // Curated offline Word of the Day & Literary Lexicon (Traditional + Simplified Chinese)
   const CURATED_LEXICON = [
     {
       word: 'solstice',
       phonetic: '/ˈsɒl.stɪs/',
-      zhBrief: 'n. 至日（夏至 / 冬至）；静谧的转折时刻',
-      zhExplanation: '一年中太阳直射点到达最北或最南端的时刻（夏至或冬至），标志着昼夜长短的极值；引申为季节或心境中静谧而富有意义的转折点。',
+      zhTW: { brief: 'n. 至日（夏至／冬至）；靜謐的轉折時刻', exp: '一年中太陽直射點到達最北或最南端的時刻（夏至或冬至），標誌著晝夜長短的極值；引申為季節或心境中靜謐而富有意義的轉折點。' },
+      zhCN: { brief: 'n. 至日（夏至 / 冬至）；静谧的转折时刻', exp: '一年中太阳直射点到达最北或最南端的时刻（夏至或冬至），标志着昼夜长短的极值；引申为季节或心境中静谧而富有意义的转折点。' },
       meanings: [{
         partOfSpeech: 'noun',
         definitions: [
@@ -26,8 +27,8 @@
     {
       word: 'petrichor',
       phonetic: '/ˈpɛt.rɪ.kɔːr/',
-      zhBrief: 'n. 雨后泥土清香；初雨沁石之气',
-      zhExplanation: '久旱逢甘霖时，雨水洒落在干燥泥土与温热石面上所散发出的独特而令人舒缓的清新气息。',
+      zhTW: { brief: 'n. 雨後泥土清香；初雨沁石之氣', exp: '久旱逢甘霖時，雨水灑落在乾燥泥土與溫熱石面上所散發出的獨特而舒緩的清新氣息。' },
+      zhCN: { brief: 'n. 雨后泥土清香；初雨沁石之气', exp: '久旱逢甘霖时，雨水洒落在干燥泥土与温热石面上所散发出的独特而令人舒缓的清新气息。' },
       meanings: [{
         partOfSpeech: 'noun',
         definitions: [
@@ -39,8 +40,8 @@
     {
       word: 'ephemeral',
       phonetic: '/ɪˈfɛm.ər.əl/',
-      zhBrief: 'adj. 短暂的；转瞬即逝的；朝生暮死的',
-      zhExplanation: '形容事物持续时间极短、脆弱而转瞬即逝，常带有诗意的惋惜或珍视之感（如樱花、朝露、晚霞）。',
+      zhTW: { brief: 'adj. 短暫的；轉瞬即逝的；朝生暮死的', exp: '形容事物持續時間極短、脆弱而轉瞬即逝，常帶有詩意的惋惜或珍視之感（如櫻花、朝露、晚霞）。' },
+      zhCN: { brief: 'adj. 短暂的；转瞬即逝的；朝生暮死的', exp: '形容事物持续时间极短、脆弱而转瞬即逝，常带有诗意的惋惜或珍视之感（如樱花、朝露、晚霞）。' },
       meanings: [{
         partOfSpeech: 'adjective',
         definitions: [
@@ -52,8 +53,8 @@
     {
       word: 'halcyon',
       phonetic: '/ˈhæl.si.ən/',
-      zhBrief: 'adj. 宁静祥和的；岁月静好的；黄金般的',
-      zhExplanation: '指往昔一段格外平静、安逸、幸福而无忧无虑的美好时光，源自古希腊神话中平息风浪的翠鸟。',
+      zhTW: { brief: 'adj. 寧靜祥和的；歲月靜好的；黃金般的', exp: '指往昔一段格外平靜、安逸、幸福而無憂無慮的美好時光，源自古希臘神話中平息風浪的翠鳥。' },
+      zhCN: { brief: 'adj. 宁静祥和的；岁月静好的；黄金般的', exp: '指往昔一段格外平静、安逸、幸福而无忧无虑的美好时光，源自古希腊神话中平息风浪的翠鸟。' },
       meanings: [{
         partOfSpeech: 'adjective',
         definitions: [
@@ -65,8 +66,8 @@
     {
       word: 'luminescence',
       phonetic: '/ˌluː.mɪˈnɛs.əns/',
-      zhBrief: 'n. 冷光；微光；生物荧光',
-      zhExplanation: '非高温灼热所产生的柔和发光现象，如萤火虫之微光、极光或深海生物的幽幽辉光。',
+      zhTW: { brief: 'n. 冷光；微光；生物螢光', exp: '非高溫灼熱所產生的柔和發光現象，如螢火蟲之微光、極光或深海生物的幽幽輝光。' },
+      zhCN: { brief: 'n. 冷光；微光；生物荧光', exp: '非高温灼热所产生的柔和发光现象，如萤火虫之微光、极光或深海生物的幽幽辉光。' },
       meanings: [{
         partOfSpeech: 'noun',
         definitions: [
@@ -78,8 +79,8 @@
     {
       word: 'mellifluous',
       phonetic: '/məˈlɪf.lu.əs/',
-      zhBrief: 'adj. 甜美悦耳的；宛转流畅的',
-      zhExplanation: '形容声音、乐曲或辞藻如蜜糖般温润顺滑、悦耳动听，令人身心舒畅。',
+      zhTW: { brief: 'adj. 甜美悅耳的；宛轉流暢的', exp: '形容聲音、樂曲或辭藻如蜜糖般溫潤順滑、悅耳動聽，令人身心舒暢。' },
+      zhCN: { brief: 'adj. 甜美悦耳的；宛转流畅的', exp: '形容声音、乐曲或辞藻如蜜糖般温润顺滑、悦耳动听，令人身心舒畅。' },
       meanings: [{
         partOfSpeech: 'adjective',
         definitions: [
@@ -91,8 +92,8 @@
     {
       word: 'liminal',
       phonetic: '/ˈlɪm.ɪ.nəl/',
-      zhBrief: 'adj. 阈限的；过渡阶段的；临界之境的',
-      zhExplanation: '处于两种状态、空间或时间交界门槛之上的过渡地带，如黄昏时分昼夜交替的微妙瞬间。',
+      zhTW: { brief: 'adj. 閾限的；過渡階段的；臨界之境的', exp: '處於兩種狀態、空間或時間交界門檻之上的過渡地帶，如黃昏時分晝夜交替的微妙瞬間。' },
+      zhCN: { brief: 'adj. 阈限的；过渡阶段的；临界之境的', exp: '处于两种状态、空间或时间交界门槛之上的过渡地带，如黄昏时分昼夜交替的微妙瞬间。' },
       meanings: [{
         partOfSpeech: 'adjective',
         definitions: [
@@ -104,8 +105,8 @@
     {
       word: 'sonder',
       phonetic: '/ˈsɒn.dər/',
-      zhBrief: 'n. 众生皆有故事之悟；共情觉察',
-      zhExplanation: '忽然意识到身旁每一位擦肩而过的陌生人，都拥有与自己一样鲜活、复杂而漫长的人生体验。',
+      zhTW: { brief: 'n. 眾生皆有故事之悟；共情覺察', exp: '忽然意識到身旁每一位擦肩而過的陌生人，都擁有與自己一樣鮮活、複雜而漫長的人生體驗。' },
+      zhCN: { brief: 'n. 众生皆有故事之悟；共情觉察', exp: '忽然意识到身旁每一位擦肩而过的陌生人，都拥有与自己一样鲜活、复杂而漫长的人生体验。' },
       meanings: [{
         partOfSpeech: 'noun',
         definitions: [
@@ -117,8 +118,8 @@
     {
       word: 'serendipity',
       phonetic: '/ˌsɛr.ənˈdɪp.ɪ.ti/',
-      zhBrief: 'n. 意外之喜；不期而遇的机缘',
-      zhExplanation: '并非刻意寻觅，却在机缘巧合之下偶然收获珍贵发现或美好事物的幸运能力。',
+      zhTW: { brief: 'n. 意外之喜；不期而遇的機緣', exp: '並非刻意尋覓，卻在機緣巧合之下偶然收穫珍貴發現或美好事物的幸運能力。' },
+      zhCN: { brief: 'n. 意外之喜；不期而遇的机缘', exp: '并非刻意寻觅，却在机缘巧合之下偶然收获珍贵发现或美好事物的幸运能力。' },
       meanings: [{
         partOfSpeech: 'noun',
         definitions: [
@@ -130,8 +131,8 @@
     {
       word: 'resplendent',
       phonetic: '/rɪˈsplɛn.dənt/',
-      zhBrief: 'adj. 灿烂辉煌的；光彩夺目的',
-      zhExplanation: '因色彩丰沛、光辉盛大而显得格外耀眼壮丽，常用于描绘秋日红叶、星空或盛景。',
+      zhTW: { brief: 'adj. 燦爛輝煌的；光彩奪目的', exp: '因色彩豐沛、光輝盛大而顯得格外耀眼壯麗，常用於描繪秋日紅葉、星空或盛景。' },
+      zhCN: { brief: 'adj. 灿烂辉煌的；光彩夺目的', exp: '因色彩丰沛、光辉盛大而显得格外耀眼壮丽，常用于描绘秋日红叶、星空或盛景。' },
       meanings: [{
         partOfSpeech: 'adjective',
         definitions: [
@@ -143,8 +144,8 @@
     {
       word: 'perspicacious',
       phonetic: '/ˌpɜː.spɪˈkeɪ.ʃəs/',
-      zhBrief: 'adj. 敏锐的；洞察力极强的；明察秋毫的',
-      zhExplanation: '能够迅速穿透复杂表象、精准把握事物本质与关键逻辑的锐利洞察力。',
+      zhTW: { brief: 'adj. 敏銳的；洞察力極強的；明察秋毫的', exp: '能夠迅速穿透複雜表象、精準把握事物本質與關鍵邏輯的銳利洞察力。' },
+      zhCN: { brief: 'adj. 敏锐的；洞察力极强的；明察秋毫的', exp: '能够迅速穿透复杂表象、精准把握事物本质与关键逻辑的锐利洞察力。' },
       meanings: [{
         partOfSpeech: 'adjective',
         definitions: [
@@ -156,8 +157,8 @@
     {
       word: 'vellichor',
       phonetic: '/ˈvɛl.ɪ.kɔːr/',
-      zhBrief: 'n. 旧书店里的时光怅惘；书卷幽思',
-      zhExplanation: '步入旧书店时，被无数泛黄书页与漫长阅读岁月所环绕而涌起的独特怀旧与静思。',
+      zhTW: { brief: 'n. 舊書店裡的時光悵惘；書卷幽思', exp: '步入舊書店時，被無數泛黃書頁與漫長閱讀歲月所環繞而湧起的獨特懷舊與靜思。' },
+      zhCN: { brief: 'n. 旧书店里的时光怅惘；书卷幽思', exp: '步入旧书店时，被无数泛黄书页与漫长阅读岁月所环绕而涌起的独特怀旧与静思。' },
       meanings: [{
         partOfSpeech: 'noun',
         definitions: [
@@ -172,8 +173,19 @@
   let flashcardIdx = 0;
   let flashcardFlipped = false;
 
-  function containsChinese(str) {
-    return /[\u4e00-\u9fff]/.test(str || '');
+  function containsNonLatin(str) {
+    return /[^\u0000-\u024F\s\-'’]/.test(str || '');
+  }
+
+  function getTargetLang() {
+    return Solstice.I18n ? Solstice.I18n.getDictLangConfig() : { code: 'zh-TW', label: '繁體中文', tag: '繁體中文釋義', gtx: 'zh-TW', mm: 'zh-TW' };
+  }
+
+  function getOfflineTranslation(offline, langCode) {
+    if (!offline) return null;
+    if (langCode === 'zh-TW' && offline.zhTW) return offline.zhTW;
+    if (langCode === 'zh-CN' && offline.zhCN) return offline.zhCN;
+    return null;
   }
 
   function getWordOfTheDay() {
@@ -189,6 +201,11 @@
   function isSaved(word) {
     const saved = Solstice.Storage.load().vocab.saved || [];
     return saved.some(function (item) { return item.word.toLowerCase() === word.toLowerCase(); });
+  }
+
+  function isAiEnabled() {
+    const st = Solstice.Storage.load().settings;
+    return !st || st.aiEnabled !== false;
   }
 
   function speakWord(word, audioUrl) {
@@ -210,9 +227,10 @@
     }
   }
 
-  // Dual-source automatic translation helper (Google GTX dict + MyMemory fallback)
   function translateText(text, sourceLang, targetLang) {
-    if (!text) return Promise.resolve({ text: '', dictLines: [] });
+    if (!text || !targetLang || targetLang === 'none') {
+      return Promise.resolve({ text: '', dictLines: [] });
+    }
     const gUrl = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' +
       encodeURIComponent(sourceLang) + '&tl=' + encodeURIComponent(targetLang) +
       '&dt=t&dt=bd&q=' + encodeURIComponent(text);
@@ -235,10 +253,9 @@
         return { text: mainText.trim(), dictLines: dictLines };
       })
       .catch(function () {
-        // Fallback to MyMemory free CORS API
         const mUrl = 'https://api.mymemory.translated.net/get?q=' +
           encodeURIComponent(text.slice(0, 260)) + '&langpair=' +
-          encodeURIComponent(sourceLang) + '|' + encodeURIComponent(targetLang);
+          encodeURIComponent(sourceLang === 'auto' ? 'zh-TW' : sourceLang) + '|' + encodeURIComponent(targetLang);
         return fetch(mUrl)
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (d) {
@@ -257,17 +274,16 @@
 
     const resultEl = document.getElementById('dict-result');
     if (resultEl) {
-      resultEl.innerHTML = '<p class="empty-note">Consulting the bilingual lexicon for “' + Solstice.Workspace.escapeHtml(cleaned) + '”…</p>';
+      resultEl.innerHTML = '<p class="empty-note">Searching dictionary for “' + Solstice.Workspace.escapeHtml(cleaned) + '”…</p>';
     }
 
-    // If user typed Chinese, translate Chinese -> English first then perform full bilingual lookup!
-    if (containsChinese(cleaned)) {
-      translateText(cleaned, 'zh-CN', 'en').then(function (res) {
+    if (containsNonLatin(cleaned)) {
+      translateText(cleaned, 'auto', 'en').then(function (res) {
         const engCandidate = (res.text || '').replace(/[^\w\s-]/g, '').trim().split(/\s+/)[0];
         if (engCandidate) {
           lookupEnglishWord(engCandidate.toLowerCase(), false, cleaned);
         } else if (resultEl) {
-          resultEl.innerHTML = '<p class="empty-note">Could not map “' + Solstice.Workspace.escapeHtml(cleaned) + '” to an English headword. Try asking Solstice AI directly!</p>';
+          resultEl.innerHTML = '<p class="empty-note">Could not map “' + Solstice.Workspace.escapeHtml(cleaned) + '” to an English entry.</p>';
         }
       });
       return;
@@ -276,8 +292,10 @@
     lookupEnglishWord(cleaned.toLowerCase(), isWotd, '');
   }
 
-  function lookupEnglishWord(word, isWotd, originalChineseQuery) {
+  function lookupEnglishWord(word, isWotd, originalQuery) {
     const resultEl = document.getElementById('dict-result');
+    const langCfg = getTargetLang();
+
     if (!isWotd) {
       Solstice.Storage.updateSection('vocab', function (v) {
         v.history = [word].concat((v.history || []).filter(function (x) { return x !== word; })).slice(0, 8);
@@ -286,6 +304,7 @@
     }
 
     const offline = findOfflineEntry(word);
+    const offlineTr = getOfflineTranslation(offline, langCfg.code);
 
     const dictPromise = fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word))
       .then(function (res) { return res.ok ? res.json() : null; })
@@ -295,15 +314,14 @@
       .then(function (res) { return res.ok ? res.json() : []; })
       .catch(function () { return []; });
 
-    // Live Chinese headword dictionary lookup (skipped if offline entry already has hand-crafted Chinese!)
-    const zhWordPromise = offline
-      ? Promise.resolve({ text: offline.zhBrief, dictLines: [] })
-      : translateText(word, 'en', 'zh-CN');
+    const trWordPromise = (langCfg.code === 'none')
+      ? Promise.resolve({ text: '', dictLines: [] })
+      : (offlineTr ? Promise.resolve({ text: offlineTr.brief, dictLines: [] }) : translateText(word, 'en', langCfg.gtx));
 
-    Promise.all([dictPromise, synPromise, zhWordPromise]).then(function (triple) {
+    Promise.all([dictPromise, synPromise, trWordPromise]).then(function (triple) {
       const apiData = triple[0];
       const synData = triple[1] || [];
-      const zhWord = triple[2] || { text: '', dictLines: [] };
+      const trWord = triple[2] || { text: '', dictLines: [] };
 
       let entry = null;
       if (Array.isArray(apiData) && apiData.length > 0) {
@@ -326,32 +344,43 @@
           };
         });
 
-        const zhBrief = offline
-          ? offline.zhBrief
-          : (zhWord.dictLines && zhWord.dictLines.length ? zhWord.dictLines.join('  |  ') : (zhWord.text || originalChineseQuery || ''));
+        const trBrief = offlineTr
+          ? offlineTr.brief
+          : (trWord.dictLines && trWord.dictLines.length ? trWord.dictLines.join('  |  ') : (trWord.text || originalQuery || ''));
 
         entry = {
           word: first.word,
           phonetic: phonetic,
           audioUrl: audioUrl,
           meanings: meanings,
-          zhBrief: zhBrief,
-          zhExplanation: offline ? offline.zhExplanation : '',
+          trLang: langCfg.code,
+          trTag: langCfg.tag,
+          zhBrief: trBrief,
+          zhExplanation: offlineTr ? offlineTr.exp : '',
           isWotd: !!isWotd
         };
       } else if (offline) {
-        entry = Object.assign({ audioUrl: '', isWotd: !!isWotd }, offline);
+        entry = {
+          word: offline.word,
+          phonetic: offline.phonetic,
+          audioUrl: '',
+          meanings: offline.meanings,
+          trLang: langCfg.code,
+          trTag: langCfg.tag,
+          zhBrief: offlineTr ? offlineTr.brief : (trWord.text || ''),
+          zhExplanation: offlineTr ? offlineTr.exp : '',
+          isWotd: !!isWotd
+        };
       }
 
       if (!entry) {
         if (resultEl) {
+          const showAi = isAiEnabled();
           resultEl.innerHTML =
             '<div class="dict-meaning-block">' +
               '<p style="margin:0;font-size:0.84rem;">No standard entry found for <strong>' + Solstice.Workspace.escapeHtml(word) + '</strong>' +
-              (zhWord.text ? '（中文：' + Solstice.Workspace.escapeHtml(zhWord.text) + '）' : '') + '.</p>' +
-              '<div class="dict-ai-bar" style="border:none;padding-top:4px;">' +
-                '<button class="btn-primary btn-xs" id="btn-dict-ask-missing">Ask Solstice AI (中英双语精讲)</button>' +
-              '</div>' +
+              (trWord.text ? '（' + Solstice.Workspace.escapeHtml(trWord.text) + '）' : '') + '.</p>' +
+              (showAi ? '<div class="dict-ai-bar" style="border:none;padding-top:4px;"><button class="btn-primary btn-xs" id="btn-dict-ask-missing">Ask AI to define “' + Solstice.Workspace.escapeHtml(word) + '”</button></div>' : '') +
             '</div>';
           const askBtn = document.getElementById('btn-dict-ask-missing');
           if (askBtn) {
@@ -366,15 +395,14 @@
       currentEntry = entry;
       renderEntry(entry);
 
-      // Translate primary English definition into natural Chinese explanation asynchronously if not curated offline
       const primaryDef = (entry.meanings[0] && entry.meanings[0].definitions[0] && entry.meanings[0].definitions[0].definition) || '';
-      if (!entry.zhExplanation && primaryDef) {
-        translateText(primaryDef, 'en', 'zh-CN').then(function (defZh) {
-          if (defZh && defZh.text && currentEntry && currentEntry.word === entry.word) {
-            entry.zhExplanation = defZh.text;
+      if (langCfg.code !== 'none' && !entry.zhExplanation && primaryDef) {
+        translateText(primaryDef, 'en', langCfg.gtx).then(function (defTr) {
+          if (defTr && defTr.text && currentEntry && currentEntry.word === entry.word && currentEntry.trLang === langCfg.code) {
+            entry.zhExplanation = defTr.text;
             const zhExpEl = document.getElementById('dict-zh-explanation');
             if (zhExpEl) {
-              zhExpEl.textContent = defZh.text;
+              zhExpEl.textContent = defTr.text;
               zhExpEl.classList.remove('hidden');
             }
           }
@@ -388,12 +416,12 @@
     if (!resultEl || !entry) return;
     const saved = isSaved(entry.word);
     const esc = Solstice.Workspace.escapeHtml;
-
+    const langCfg = getTargetLang();
     const firstDef = (entry.meanings[0] && entry.meanings[0].definitions[0] && entry.meanings[0].definitions[0].definition) || '';
 
     let html = '';
     if (entry.isWotd) {
-      html += '<div class="dict-wotd-banner">✦ Word of the Day · 每日一词</div>';
+      html += '<div class="dict-wotd-banner">✦ Word of the Day · 每日一詞</div>';
     }
     html +=
       '<div class="dict-entry-header">' +
@@ -409,13 +437,14 @@
         '</div>' +
       '</div>';
 
-    // Bilingual Chinese Explanation Box (中文释义)
-    html +=
-      '<div class="dict-zh-card">' +
-        '<div class="dict-zh-header"><span class="dict-zh-tag">中文释义</span></div>' +
-        '<div class="dict-zh-brief">' + esc(entry.zhBrief || '正在获取中文释义…') + '</div>' +
-        '<p id="dict-zh-explanation" class="dict-zh-exp' + (entry.zhExplanation ? '' : ' hidden') + '">' + esc(entry.zhExplanation || '') + '</p>' +
-      '</div>';
+    if (langCfg.code !== 'none') {
+      html +=
+        '<div class="dict-zh-card">' +
+          '<div class="dict-zh-header"><span class="dict-zh-tag">' + esc(entry.trTag || langCfg.tag || '釋義') + '</span></div>' +
+          '<div class="dict-zh-brief">' + esc(entry.zhBrief || '載入釋義中…') + '</div>' +
+          '<p id="dict-zh-explanation" class="dict-zh-exp' + (entry.zhExplanation ? '' : ' hidden') + '">' + esc(entry.zhExplanation || '') + '</p>' +
+        '</div>';
+    }
 
     entry.meanings.forEach(function (m) {
       html += '<div class="dict-meaning-block">';
@@ -439,20 +468,21 @@
       html += '</div>';
     });
 
-    // One-click AI Deep-Dive actions (including 中文精讲)
-    html +=
-      '<div class="dict-ai-bar">' +
-        '<button class="chip-btn" data-ai-word-mode="zh" type="button">✦ 中文精讲</button>' +
-        '<button class="chip-btn" data-ai-word-mode="nuance" type="button">✦ Etymology &amp; Nuance</button>' +
-        '<button class="chip-btn" data-ai-word-mode="mnemonic" type="button">✦ Memory Hook</button>' +
-      '</div>';
+    // Only display AI Deep-Dive buttons if AI Chat is enabled!
+    if (isAiEnabled()) {
+      html +=
+        '<div class="dict-ai-bar">' +
+          '<button class="chip-btn" data-ai-word-mode="zh" type="button">✦ 繁中精講</button>' +
+          '<button class="chip-btn" data-ai-word-mode="nuance" type="button">✦ Etymology &amp; Nuance</button>' +
+          '<button class="chip-btn" data-ai-word-mode="mnemonic" type="button">✦ Memory Hook</button>' +
+        '</div>';
+    }
 
     resultEl.innerHTML = html;
 
     const speakBtn = document.getElementById('btn-dict-speak');
-    if (speakBtn) {
-      speakBtn.addEventListener('click', function () { speakWord(entry.word, entry.audioUrl); });
-    }
+    if (speakBtn) speakBtn.addEventListener('click', function () { speakWord(entry.word, entry.audioUrl); });
+
     const saveBtn = document.getElementById('btn-dict-save');
     if (saveBtn) {
       saveBtn.addEventListener('click', function () {
@@ -469,9 +499,7 @@
     });
     resultEl.querySelectorAll('[data-ai-word-mode]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (Solstice.AIChat) {
-          Solstice.AIChat.askAboutWord(entry.word, btn.dataset.aiWordMode, firstDef);
-        }
+        if (Solstice.AIChat) Solstice.AIChat.askAboutWord(entry.word, btn.dataset.aiWordMode, firstDef);
       });
     });
   }
@@ -503,7 +531,7 @@
     renderVault();
     renderFlashcards();
     if (savedNow) {
-      Solstice.Workspace.showToast('📖', 'Saved to Vocab Vault', '“' + entry.word + '” added to your bilingual deck.');
+      Solstice.Workspace.showToast('📖', 'Saved to Vocab Vault', '“' + entry.word + '” added to your deck.');
       global.dispatchEvent(new CustomEvent('solstice:vocab-saved', { detail: { count: totalCount } }));
     }
   }
@@ -525,7 +553,7 @@
     if (!list) return;
 
     if (!saved.length) {
-      list.innerHTML = '<p class="empty-note">Star any word in Lookup to curate your bilingual Vocabulary Vault and custom flashcards.</p>';
+      list.innerHTML = '<p class="empty-note">Star any word in Lookup to curate your personal Vocabulary Vault and custom flashcards.</p>';
       return;
     }
     const esc = Solstice.Workspace.escapeHtml;
@@ -549,17 +577,18 @@
     const stage = document.getElementById('flashcard-stage');
     if (!stage) return;
     const saved = Solstice.Storage.load().vocab.saved || [];
+    const langCfg = getTargetLang();
     const deck = saved.length
       ? saved
       : CURATED_LEXICON.slice(0, 6).map(function (w) {
+          const tr = getOfflineTranslation(w, langCfg.code) || w.zhTW;
           return {
             word: w.word,
             phonetic: w.phonetic,
             pos: w.meanings[0].partOfSpeech,
             definition: w.meanings[0].definitions[0].definition,
-            zhBrief: w.zhBrief,
-            zhExplanation: w.zhExplanation,
-            note: 'Starter Bilingual Deck',
+            zhBrief: langCfg.code === 'none' ? '' : tr.brief,
+            note: 'Starter Deck',
             mastered: false
           };
         });
@@ -569,14 +598,14 @@
     const esc = Solstice.Workspace.escapeHtml;
 
     stage.innerHTML =
-      '<div class="mini-label">' + (saved.length ? 'Your Vocab Vault' : 'Starter Bilingual Deck') + ' · Card ' + (flashcardIdx + 1) + ' of ' + deck.length + '</div>' +
+      '<div class="mini-label">' + (saved.length ? 'Your Vocab Vault' : 'Starter Deck') + ' · Card ' + (flashcardIdx + 1) + ' of ' + deck.length + '</div>' +
       '<div class="flashcard-scene' + (flashcardFlipped ? ' is-flipped' : '') + '" id="flashcard-card">' +
         '<div class="flashcard-inner">' +
           '<div class="flashcard-face flashcard-front">' +
             '<span class="dict-pos-badge">' + esc(card.pos || 'word') + '</span>' +
             '<div class="flashcard-word">' + esc(card.word) + '</div>' +
             '<span class="dict-phonetic">' + esc(card.phonetic || '') + '</span>' +
-            '<span class="mini-label">Click card to reveal English &amp; 中文释义</span>' +
+            '<span class="mini-label">Click card to flip</span>' +
           '</div>' +
           '<div class="flashcard-face flashcard-back">' +
             (card.zhBrief ? '<div class="flashcard-zh">' + esc(card.zhBrief) + '</div>' : '') +
@@ -625,11 +654,44 @@
     });
   }
 
+  function syncLangSelectUI() {
+    const sel = document.getElementById('dict-lang-select');
+    if (!sel) return;
+    const cur = getTargetLang().code;
+    if (sel.value !== cur) sel.value = cur;
+  }
+
+  function refreshForSettings() {
+    syncLangSelectUI();
+    renderFlashcards();
+    if (currentEntry) {
+      const langCfg = getTargetLang();
+      if (currentEntry.trLang !== langCfg.code) {
+        lookupEnglishWord(currentEntry.word, currentEntry.isWotd, '');
+      } else {
+        renderEntry(currentEntry);
+      }
+    }
+  }
+
   function getLatestWord() {
     return currentEntry ? currentEntry.word : '';
   }
 
   function init() {
+    // Populate inline Dictionary Language Picker (compact single-line labels)
+    const langSel = document.getElementById('dict-lang-select');
+    if (langSel && Solstice.I18n) {
+      langSel.innerHTML = Solstice.I18n.DICT_LANGUAGES.map(function (l) {
+        return '<option value="' + l.code + '">' + (l.short || l.label) + '</option>';
+      }).join('');
+      langSel.value = getTargetLang().code;
+      langSel.addEventListener('change', function () {
+        Solstice.Storage.updateSection('settings', function (s) { s.dictLang = langSel.value; });
+        global.dispatchEvent(new CustomEvent('solstice:settings-change'));
+      });
+    }
+
     const tabs = document.getElementById('dict-tabs');
     if (tabs) {
       tabs.addEventListener('click', function (e) {
@@ -697,18 +759,37 @@
       });
     }
 
+    global.addEventListener('solstice:settings-change', refreshForSettings);
+
     renderHistory();
     renderVault();
     renderFlashcards();
 
+    // Display Word of the Day in active target language (Default: Traditional Chinese zh-TW)
     const wotd = getWordOfTheDay();
-    currentEntry = Object.assign({ audioUrl: '', isWotd: true }, wotd);
+    const langCfg = getTargetLang();
+    const tr = getOfflineTranslation(wotd, langCfg.code);
+    currentEntry = {
+      word: wotd.word,
+      phonetic: wotd.phonetic,
+      audioUrl: '',
+      meanings: wotd.meanings,
+      trLang: langCfg.code,
+      trTag: langCfg.tag,
+      zhBrief: tr ? tr.brief : '',
+      zhExplanation: tr ? tr.exp : '',
+      isWotd: true
+    };
     renderEntry(currentEntry);
+    if (langCfg.code !== 'none' && !tr) {
+      lookupEnglishWord(wotd.word, true, '');
+    }
   }
 
   Solstice.Dictionary = {
     init: init,
     lookupWord: lookupWord,
-    getLatestWord: getLatestWord
+    getLatestWord: getLatestWord,
+    refreshForSettings: refreshForSettings
   };
 })(window);

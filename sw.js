@@ -1,5 +1,5 @@
-/* Solstice Study — Lightweight Offline Service Worker */
-const CACHE_NAME = 'solstice-study-v2';
+/* Focus — Lightweight Offline Service Worker */
+const CACHE_NAME = 'focus-study-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const APP_SHELL = [
   './css/layout.css',
   './css/components.css',
   './js/storage.js',
+  './js/i18n.js',
   './js/theme-engine.js',
   './js/world/particles.js',
   './js/world/scenes.js',
@@ -24,6 +25,7 @@ const APP_SHELL = [
   './js/ai-chat.js',
   './js/workspace.js',
   './js/pet.js',
+  './js/settings.js',
   './js/app.js'
 ];
 

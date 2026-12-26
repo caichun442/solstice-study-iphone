@@ -5,8 +5,8 @@
 .glass-panel {
   position: relative;
   background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur)) saturate(148%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(148%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(152%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(152%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   transition:
@@ -14,8 +14,10 @@
     border-color var(--theme-transition),
     box-shadow var(--theme-transition),
     color var(--theme-transition),
-    transform 0.25s var(--ease-spring),
-    opacity 0.3s var(--ease-smooth);
+    transform var(--panel-transition),
+    opacity 0.34s var(--ease-smooth),
+    visibility 0.34s var(--ease-smooth);
+  will-change: transform, opacity;
   overflow: hidden;
 }
 

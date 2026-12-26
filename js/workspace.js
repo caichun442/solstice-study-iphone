@@ -16,7 +16,8 @@
     music:        { w: 286, h: 310 },
     dictionary:   { w: 298, h: 330 },
     achievements: { w: 310, h: 320 },
-    pet:          { w: 280, h: 310 }
+    pet:          { w: 280, h: 310 },
+    settings:     { w: 340, h: 380 }
   };
 
   function bringToFront(panelEl) {
@@ -75,6 +76,9 @@
   function openPanel(id) {
     const el = panels[id];
     if (!el) return;
+    const settings = Solstice.Storage.load().settings || {};
+    if (id === 'ai' && settings.aiEnabled === false) return;
+    if (id === 'achievements' && settings.achievementsEnabled === false) return;
     // On phones, keep one focused sheet open at a time so widgets never cover each other
     if (isMobileViewport()) {
       setMobileAtmoDrawer(false);
@@ -353,20 +357,36 @@
   }
 
   function initTactileGlassEffects() {
-    document.addEventListener('pointermove', function (e) {
-      // Skip expensive per-panel rect reads on touch screens (prevents iOS scroll/drag jank)
-      if (e.pointerType === 'touch' || isMobileViewport()) return;
+    let ptrX = 0;
+    let ptrY = 0;
+    let rafPending = false;
+
+    function flushSpecular() {
+      rafPending = false;
+      const settings = Solstice.Storage.load().settings || {};
+      if (settings.smoothness === 'reduced') return;
       document.querySelectorAll('.glass-panel').forEach(function (panel) {
         if (panel.offsetParent === null) return;
         const rect = panel.getBoundingClientRect();
-        panel.style.setProperty('--local-px', (e.clientX - rect.left) + 'px');
-        panel.style.setProperty('--local-py', (e.clientY - rect.top) + 'px');
+        panel.style.setProperty('--local-px', (ptrX - rect.left) + 'px');
+        panel.style.setProperty('--local-py', (ptrY - rect.top) + 'px');
       });
+    }
+
+    document.addEventListener('pointermove', function (e) {
+      // Skip expensive per-panel rect reads on touch screens (prevents iOS scroll/drag jank)
+      if (e.pointerType === 'touch' || isMobileViewport()) return;
+      ptrX = e.clientX;
+      ptrY = e.clientY;
+      if (!rafPending) {
+        rafPending = true;
+        global.requestAnimationFrame(flushSpecular);
+      }
     }, { passive: true });
 
     document.addEventListener('pointerdown', function (e) {
       const panel = e.target.closest('.glass-panel');
-      if (!panel || panel.id === 'top-bar' || e.target.closest('input, textarea, select, .resize-handle')) return;
+      if (!panel || panel.id === 'top-bar' || panel.classList.contains('main-menu-card') || e.target.closest('input, textarea, select, .resize-handle')) return;
       const rect = panel.getBoundingClientRect();
       const rip = document.createElement('span');
       rip.className = 'surface-ripple';
@@ -476,8 +496,16 @@
       clampPanelIntoViewport(el);
 
       let shouldOpen = Array.isArray(state.openPanels) ? state.openPanels.indexOf(id) !== -1 : (id === 'timer' || id === 'ai');
+      const cfgSettings = Solstice.Storage.load().settings || {};
+      if (id === 'ai' && cfgSettings.aiEnabled === false) shouldOpen = false;
+      if (id === 'achievements' && cfgSettings.achievementsEnabled === false) shouldOpen = false;
+      if (id === 'settings') shouldOpen = false;
       if (isMobileViewport()) {
-        const firstOpen = (Array.isArray(state.openPanels) && state.openPanels[0]) || 'timer';
+        const firstOpen = (Array.isArray(state.openPanels) && state.openPanels.find(function (p) {
+          return !(p === 'ai' && cfgSettings.aiEnabled === false) &&
+            !(p === 'achievements' && cfgSettings.achievementsEnabled === false) &&
+            p !== 'settings';
+        })) || 'timer';
         shouldOpen = (id === firstOpen);
       }
       el.classList.toggle('is-open', shouldOpen);
