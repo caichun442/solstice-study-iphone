@@ -2,6 +2,10 @@
 
 All notable updates and bug fixes to Focus (formerly Solstice Study) are documented here.
 
+## v1.3.9 — 2026-12-26 (Feature)
+- **Redesigned Default App Icon (Warm Window):** Replaced the old icons with the new Twilight Sanctuary Portal / Warm Window artwork in crisp `512×512`, `192×192`, and `180×180` (`apple-touch-icon.png`) formats.
+- **3-Icon Switcher:** Added a visual **App Icon** picker in **Configure → General** (plus a clickable icon badge in the Main Menu and top bar) so you can switch between **Warm Window**, **Celestial Dial**, and **Frosted Hourglass** anytime — updating the in-app icon, browser tab favicon, `apple-touch-icon`, and PWA manifest (`manifest.json`, `manifest-dial.json`, `manifest-hourglass.json`) with full offline service-worker support.
+
 ## v1.3.8 — 2026-12-26 (Bug Fix)
 - **iOS Standalone Top Status-Bar Blur Fix:** Changed `apple-mobile-web-app-status-bar-style` from `black-translucent` to `default` so iOS 26/27 stops drawing a progressive blur overlay across the top control bar in Home-Screen PWA mode.
 - **Crisper Mobile Top Bar & Safe-Area Strip:** Added a real DOM sky-matched safe-area backing strip (`.pwa-status-strip`, driven by `--sky-top` in `ThemeEngine`) in `display-mode: standalone`, disabled `will-change` raster blurring on the mobile top bar, strengthened its glass backing (`--glass-bg-strong`), and added extra vertical clearance below the status bar.

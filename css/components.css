@@ -1489,6 +1489,35 @@
   padding: 4px 0 6px;
 }
 
+.menu-app-icon-btn {
+  padding: 0;
+  margin-bottom: 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 15px;
+  line-height: 0;
+  transition: transform 0.28s var(--ease-spring), filter 0.25s ease;
+}
+
+.menu-app-icon-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.menu-app-icon-btn:active {
+  transform: scale(0.96);
+}
+
+.menu-app-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.55), 0 0 22px -6px var(--accent-glow);
+}
+
 .menu-brand-title {
   margin: 0;
   font-family: var(--font-serif);
@@ -1651,6 +1680,95 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 7px;
+}
+
+/* 3-Photo App Icon Picker */
+.icon-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.icon-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 6px 9px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: transform 0.26s var(--ease-spring), border-color 0.22s ease, background 0.22s ease, box-shadow 0.26s ease, color 0.22s ease;
+}
+
+.icon-choice:hover {
+  transform: translateY(-2px);
+  border-color: var(--glass-border-strong);
+  color: var(--text-primary);
+}
+
+.icon-choice:active {
+  transform: scale(0.97);
+}
+
+.icon-choice.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  box-shadow: 0 8px 22px -10px var(--accent-glow);
+}
+
+.icon-choice-thumb {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 245, 230, 0.2);
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+}
+
+.icon-choice-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.icon-choice-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: scale(0.65);
+  transition: opacity 0.22s ease, transform 0.26s var(--ease-spring);
+  pointer-events: none;
+}
+
+.icon-choice.is-active .icon-choice-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.icon-choice-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
 }
 
 .cfg-actions-row {

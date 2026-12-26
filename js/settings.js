@@ -10,8 +10,76 @@
   let clockInterval = null;
   let menuCloseTimer = null;
 
+  const APP_ICONS = {
+    portal: {
+      id: 'portal',
+      i18nKey: 'appIconPortal',
+      apple: 'icons/apple-touch-icon.png',
+      icon192: 'icons/icon-192.png',
+      icon512: 'icons/icon-512.png',
+      manifest: 'manifest.json'
+    },
+    dial: {
+      id: 'dial',
+      i18nKey: 'appIconDial',
+      apple: 'icons/icon-dial-180.png',
+      icon192: 'icons/icon-dial-192.png',
+      icon512: 'icons/icon-dial-512.png',
+      manifest: 'manifest-dial.json'
+    },
+    hourglass: {
+      id: 'hourglass',
+      i18nKey: 'appIconHourglass',
+      apple: 'icons/icon-hourglass-180.png',
+      icon192: 'icons/icon-hourglass-192.png',
+      icon512: 'icons/icon-hourglass-512.png',
+      manifest: 'manifest-hourglass.json'
+    }
+  };
+
   function getSettings() {
     return Solstice.Storage.load().settings;
+  }
+
+  function applyAppIcon(iconId) {
+    const cfg = APP_ICONS[iconId] || APP_ICONS.portal;
+    const favicon = document.getElementById('app-favicon');
+    if (favicon && favicon.getAttribute('href') !== cfg.icon192) {
+      favicon.setAttribute('href', cfg.icon192);
+    }
+    const appleIcon = document.getElementById('app-apple-icon');
+    if (appleIcon && appleIcon.getAttribute('href') !== cfg.apple) {
+      appleIcon.setAttribute('href', cfg.apple);
+    }
+    const manifestLink = document.getElementById('app-manifest');
+    if (manifestLink && manifestLink.getAttribute('href') !== cfg.manifest) {
+      manifestLink.setAttribute('href', cfg.manifest);
+    }
+    const brandIcon = document.getElementById('brand-app-icon');
+    if (brandIcon && brandIcon.getAttribute('src') !== cfg.icon192) {
+      brandIcon.setAttribute('src', cfg.icon192);
+    }
+    const menuIcon = document.getElementById('menu-app-icon');
+    if (menuIcon && menuIcon.getAttribute('src') !== cfg.icon192) {
+      menuIcon.setAttribute('src', cfg.icon192);
+    }
+    document.querySelectorAll('#cfg-icon-picker [data-app-icon]').forEach(function (btn) {
+      const active = btn.dataset.appIcon === cfg.id;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function setAppIcon(iconId, showFeedback) {
+    const cfg = APP_ICONS[iconId] || APP_ICONS.portal;
+    const prev = (Solstice.Storage.load().settings && Solstice.Storage.load().settings.appIcon) || 'portal';
+    Solstice.Storage.updateSection('settings', function (s) { s.appIcon = cfg.id; });
+    applyAppIcon(cfg.id);
+    if (showFeedback && prev !== cfg.id && Solstice.Workspace) {
+      const name = Solstice.I18n ? Solstice.I18n.t(cfg.i18nKey) : cfg.id;
+      const title = Solstice.I18n ? Solstice.I18n.t('appIconUpdated') : 'App Icon Updated';
+      Solstice.Workspace.showToast('✦', title, name);
+    }
   }
 
   function applyAllSettings(emit) {
@@ -59,8 +127,9 @@
       menuDictSub.textContent = cfg.code === 'none' ? 'English Definitions' : ('English · ' + cfg.label.split(' ')[0]);
     }
 
-    // 3. Apply UI strings
+    // 3. Apply UI strings & selected App Icon
     if (Solstice.I18n) Solstice.I18n.applyUiStrings();
+    applyAppIcon(s.appIcon || 'portal');
 
     // 4. Sync controls inside Configure panel
     syncConfigureControls();
@@ -419,6 +488,16 @@
       applyAllSettings(false);
     });
 
+    // App Icon 3-photo picker inside Configure
+    const iconPicker = document.getElementById('cfg-icon-picker');
+    if (iconPicker) {
+      iconPicker.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-app-icon]');
+        if (!btn) return;
+        setAppIcon(btn.dataset.appIcon, true);
+      });
+    }
+
     // Utility buttons inside Configure
     const openMenuBtn = document.getElementById('btn-cfg-open-menu');
     if (openMenuBtn) openMenuBtn.addEventListener('click', function () {
@@ -441,6 +520,15 @@
     if (cfgBtn) cfgBtn.addEventListener('click', function () {
       if (Solstice.Workspace) Solstice.Workspace.togglePanel('settings');
       syncConfigureControls();
+    });
+
+    const menuIconBtn = document.getElementById('btn-menu-app-icon');
+    if (menuIconBtn) menuIconBtn.addEventListener('click', function () {
+      openConfigure('general');
+      const card = document.getElementById('cfg-app-icon-card');
+      if (card && card.scrollIntoView) {
+        setTimeout(function () { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 80);
+      }
     });
 
     const startBtn = document.getElementById('btn-menu-start');
@@ -522,6 +610,7 @@
   Solstice.Settings = {
     init: init,
     applyAllSettings: applyAllSettings,
+    setAppIcon: setAppIcon,
     openConfigure: openConfigure,
     openMainMenu: openMainMenu,
     closeMainMenu: closeMainMenu,

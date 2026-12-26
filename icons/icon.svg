@@ -1,23 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="#132038"/>
-      <stop offset="55%" stop-color="#1f324f"/>
-      <stop offset="100%" stop-color="#352a45"/>
+      <stop offset="0%" stop-color="#0d1528"/>
+      <stop offset="55%" stop-color="#182746"/>
+      <stop offset="100%" stop-color="#222a48"/>
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="46%" r="44%">
-      <stop offset="0%" stop-color="#ffd591" stop-opacity="0.72"/>
-      <stop offset="55%" stop-color="#f3b56c" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#f3b56c" stop-opacity="0"/>
+    <radialGradient id="portalGlow" cx="50%" cy="82%" r="58%">
+      <stop offset="0%" stop-color="#f3b56c" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#2d4166" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#14213a" stop-opacity="0.92"/>
     </radialGradient>
+    <linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe1a8"/>
+      <stop offset="100%" stop-color="#f3b56c"/>
+    </linearGradient>
+    <clipPath id="portalClip">
+      <circle cx="256" cy="256" r="144"/>
+    </clipPath>
   </defs>
-  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
-  <circle cx="256" cy="240" r="200" fill="url(#glow)"/>
-  <circle cx="256" cy="246" r="126" fill="none" stroke="rgba(255,240,220,0.22)" stroke-width="14"/>
-  <path d="M 256 120 A 126 126 0 1 1 144 304" fill="none" stroke="#f3b56c" stroke-width="14" stroke-linecap="round"/>
-  <circle cx="256" cy="246" r="56" fill="#fff5df"/>
-  <circle cx="278" cy="232" r="46" fill="#1b2b47"/>
-  <circle cx="152" cy="142" r="5" fill="#fff5df" opacity="0.9"/>
-  <circle cx="372" cy="158" r="4" fill="#fff5df" opacity="0.8"/>
-  <circle cx="352" cy="348" r="5" fill="#ffd591" opacity="0.85"/>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="144" fill="url(#portalGlow)" stroke="rgba(255,245,230,0.38)" stroke-width="10"/>
+  <g clip-path="url(#portalClip)">
+    <path d="M 104 328 L 194 272 L 266 312 L 326 286 L 410 330 L 410 412 L 104 412 Z" fill="#18243d" opacity="0.88"/>
+    <path d="M 104 352 Q 210 310 302 356 T 410 348 L 410 412 L 104 412 Z" fill="#111a2e" opacity="0.94"/>
+    <circle cx="304" cy="200" r="24" fill="#fff3d2"/>
+    <circle cx="294" cy="193" r="21" fill="#203252"/>
+    <circle cx="332" cy="236" r="4" fill="#ffe7b5" opacity="0.9"/>
+    <circle cx="348" cy="224" r="2.5" fill="#ffe7b5" opacity="0.7"/>
+  </g>
+  <path d="M 256 76 A 180 180 0 1 0 436 256" fill="none" stroke="url(#ringGold)" stroke-width="18" stroke-linecap="round"/>
 </svg>

@@ -1,0 +1,37 @@
+{
+  "name": "Focus — Study Timer",
+  "short_name": "Focus",
+  "description": "Tactile study timer with Main Menu, Configure Center, seasonal Day/Night living worlds, lo-fi soundscapes, Traditional Chinese bilingual dictionary, achievements, optional AI companion, and physics study pet.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d111d",
+  "theme_color": "#132038",
+  "icons": [
+    {
+      "src": "icons/icon-dial-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-dial-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-dial-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-dial-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

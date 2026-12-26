@@ -39,7 +39,8 @@
       parallax: 1.0,             // 0..1.5
       sfxEnabled: true,          // Prop & Pet sound effects
       bellEnabled: true,         // Timer completion singing bowl
-      autoAdvance: false         // Auto-advance Focus <-> Break
+      autoAdvance: false,        // Auto-advance Focus <-> Break
+      appIcon: 'portal'          // 'portal' (Warm Window) | 'dial' (Celestial Dial) | 'hourglass' (Frosted Hourglass)
     },
     atmosphere: {
       scene: 'cozy',

@@ -81,6 +81,22 @@
   transition: background var(--theme-transition), box-shadow var(--theme-transition);
 }
 
+.brand-app-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: 0 2px 10px -2px var(--accent-glow);
+  transition: transform 0.25s var(--ease-spring), box-shadow var(--theme-transition);
+}
+
+.brand-chip-btn:hover .brand-app-icon {
+  transform: scale(1.06);
+}
+
 .brand-name {
   font-family: var(--font-serif);
   font-size: 1.25rem;

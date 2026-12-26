@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-title" content="Focus" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Focus — Study Timer</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="manifest" id="app-manifest" href="manifest.json" />
+  <link rel="icon" id="app-favicon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" id="app-apple-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -52,7 +52,7 @@
     <!-- TOP ATMOSPHERE CONTROL BAR -->
     <header id="top-bar" class="top-bar glass-panel glass-pill-bar" aria-label="Environment Controls">
       <button id="btn-open-main-menu" class="brand-chip brand-chip-btn" type="button" title="Open Main Menu (H)">
-        <span class="brand-orb" aria-hidden="true"></span>
+        <img id="brand-app-icon" class="brand-app-icon" src="icons/icon-192.png" alt="" width="22" height="22" aria-hidden="true" />
         <span class="brand-name" data-i18n="appName">Focus</span>
       </button>
 
@@ -629,6 +629,37 @@
           </div>
         </div>
 
+        <div class="cfg-card" id="cfg-app-icon-card">
+          <div>
+            <div class="cfg-label" data-i18n="appIconTitle">App Icon</div>
+            <div class="cfg-desc" data-i18n="appIconDesc">Choose your Focus sanctuary icon style.</div>
+          </div>
+          <div class="icon-picker-grid" id="cfg-icon-picker" role="group" aria-label="App Icon">
+            <button type="button" class="icon-choice is-active" data-app-icon="portal" aria-pressed="true">
+              <span class="icon-choice-thumb">
+                <img src="icons/icon-192.png" alt="Warm Window icon" width="60" height="60" />
+              </span>
+              <span class="icon-choice-check" aria-hidden="true">✓</span>
+              <span class="icon-choice-name" data-i18n="appIconPortal">Warm Window</span>
+            </button>
+            <button type="button" class="icon-choice" data-app-icon="dial" aria-pressed="false">
+              <span class="icon-choice-thumb">
+                <img src="icons/icon-dial-192.png" alt="Celestial Dial icon" width="60" height="60" />
+              </span>
+              <span class="icon-choice-check" aria-hidden="true">✓</span>
+              <span class="icon-choice-name" data-i18n="appIconDial">Celestial Dial</span>
+            </button>
+            <button type="button" class="icon-choice" data-app-icon="hourglass" aria-pressed="false">
+              <span class="icon-choice-thumb">
+                <img src="icons/icon-hourglass-192.png" alt="Frosted Hourglass icon" width="60" height="60" />
+              </span>
+              <span class="icon-choice-check" aria-hidden="true">✓</span>
+              <span class="icon-choice-name" data-i18n="appIconHourglass">Hourglass</span>
+            </button>
+          </div>
+          <div class="cfg-desc" data-i18n="appIconIosHint">Updates the in-app badge &amp; browser tab right away. On iPhone, re-add via Safari Share → Add to Home Screen to refresh the Home Screen icon.</div>
+        </div>
+
         <div class="cfg-card">
           <div class="cfg-field">
             <label class="cfg-label" for="cfg-dict-lang">Dictionary Language (Default: 繁體中文)</label>
@@ -837,6 +868,9 @@
       </div>
 
       <div class="menu-hero">
+        <button id="btn-menu-app-icon" class="menu-app-icon-btn" type="button" title="Change App Icon" aria-label="Change App Icon">
+          <img id="menu-app-icon" class="menu-app-icon" src="icons/icon-192.png" alt="Focus app icon" width="58" height="58" />
+        </button>
         <h1 class="menu-brand-title" data-i18n="appName">Focus</h1>
         <p class="menu-brand-sub" data-i18n="menuSubtitle">Living seasonal study sanctuary</p>
         <button id="btn-menu-start" class="btn-primary menu-start-btn" type="button" data-i18n="startFocusing">Start Focusing</button>
@@ -890,14 +924,14 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
           </span>
           <strong data-i18n="openConfigure">Configure</strong>
-          <span>Language · AI · Smoothness</span>
+          <span>Icons · Language · AI</span>
         </button>
         <button class="menu-tile" data-menu-launch="changelog" type="button">
           <span class="menu-tile-ico" aria-hidden="true">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
           </span>
           <strong data-i18n="openChangelog">Change Log</strong>
-          <span>v1.3.8 Release Notes</span>
+          <span>v1.3.9 Release Notes</span>
         </button>
       </div>
 

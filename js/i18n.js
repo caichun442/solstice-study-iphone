@@ -54,7 +54,14 @@
       timeNight: 'Night',
       aiDisabledTag: 'Disabled in Configure',
       openConfigure: 'Configure',
-      openChangelog: 'Change Log'
+      openChangelog: 'Change Log',
+      appIconTitle: 'App Icon',
+      appIconDesc: 'Choose your Focus sanctuary icon style.',
+      appIconPortal: 'Warm Window',
+      appIconDial: 'Celestial Dial',
+      appIconHourglass: 'Hourglass',
+      appIconIosHint: 'Updates the in-app badge & browser tab right away. On iPhone, re-add via Safari Share → Add to Home Screen to refresh the Home Screen icon.',
+      appIconUpdated: 'App Icon Updated'
     },
     'zh-TW': {
       appName: '專注',
@@ -91,7 +98,14 @@
       timeNight: '夜晚',
       aiDisabledTag: '已於設定中停用',
       openConfigure: '系統設定',
-      openChangelog: '更新日誌'
+      openChangelog: '更新日誌',
+      appIconTitle: '應用程式圖示',
+      appIconDesc: '選擇你喜歡的 Focus 學習空間圖示風格。',
+      appIconPortal: '暖夜之窗',
+      appIconDial: '星月光環',
+      appIconHourglass: '磨砂沙漏',
+      appIconIosHint: '立即更新 App 內標誌與分頁圖示；在 iPhone 上如需更換主畫面圖示，請於 Safari 點選「分享 → 加入主畫面」重新加入。',
+      appIconUpdated: '已更換圖示'
     },
     'zh-CN': {
       appName: '专注',
@@ -128,11 +142,29 @@
       timeNight: '夜晚',
       aiDisabledTag: '已在设置中停用',
       openConfigure: '系统设置',
-      openChangelog: '更新日志'
+      openChangelog: '更新日志',
+      appIconTitle: '应用图标',
+      appIconDesc: '选择你喜欢的 Focus 学习空间图标风格。',
+      appIconPortal: '暖夜之窗',
+      appIconDial: '星月光环',
+      appIconHourglass: '磨砂沙漏',
+      appIconIosHint: '立即更新应用内徽标与标签页图标；在 iPhone 上如需刷新主屏幕图标，请在 Safari 点击「分享 → 添加到主屏幕」重新添加。',
+      appIconUpdated: '已更换图标'
     }
   };
 
   const CHANGELOG = [
+    {
+      version: 'v1.3.9',
+      date: '2026-12-26',
+      tag: 'Feature',
+      title: 'Redesigned Warm Window App Icon & 3-Icon Switcher',
+      items: [
+        'Replaced the default app icon with the new Warm Window (Twilight Sanctuary Portal) artwork in 512px, 192px, and 180px Apple Touch Icon sizes.',
+        'Added an App Icon selector in Configure -> General (and clickable Main Menu icon badge) letting you switch anytime between Warm Window, Celestial Dial, and Frosted Hourglass.',
+        'Dynamically updates the in-app brand badge, Main Menu icon, browser favicon, apple-touch-icon, and PWA manifest, with full offline caching in the service worker.'
+      ]
+    },
     {
       version: 'v1.3.8',
       date: '2026-12-26',

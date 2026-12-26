@@ -1,12 +1,21 @@
 /* Focus — Lightweight Offline Service Worker */
-const CACHE_NAME = 'focus-study-v8';
+const CACHE_NAME = 'focus-study-v9';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
+  './manifest-dial.json',
+  './manifest-hourglass.json',
   './icons/icon.svg',
+  './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-dial-180.png',
+  './icons/icon-dial-192.png',
+  './icons/icon-dial-512.png',
+  './icons/icon-hourglass-180.png',
+  './icons/icon-hourglass-192.png',
+  './icons/icon-hourglass-512.png',
   './css/tokens.css',
   './css/textures.css',
   './css/layout.css',
