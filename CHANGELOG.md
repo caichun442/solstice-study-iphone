@@ -2,6 +2,14 @@
 
 All notable updates and bug fixes to Focus (formerly Solstice Study) are documented here.
 
+## v1.3.5 — 2026-12-26 (Bug Fix)
+- **OpenRouter Model Sync & Strict Routing:** Auto-saved model dropdown & Custom Model ID live on input/change so switching models never silently sends an older saved model, passed `provider: { allow_fallbacks: false }` to prevent silent OpenRouter fallbacks, and displayed the exact served model ID on every AI reply bubble.
+- **Mobile AI Drawer Polish:** Made `#ai-settings-drawer` scrollable with auto-close on send, disabled spellcheck/autocorrect on the Custom Model ID input, and shortened the input placeholder so it never clips on iPhone.
+
+## v1.3.4 — 2026-12-26 (Bug Fix)
+- **Mobile Bottom Dock Dynamic Alignment Fix:** Replaced hardcoded `grid-template-columns: repeat(6, 1fr)` on `.bottom-dock` with equal-width `flex: 1 1 0` tabs so disabling **Relics** or **AI Chat** automatically centers and evenly spaces the remaining buttons with zero trailing blank space.
+- **iPhone Keyboard Support for Configure:** Added `.settings-panel` to `body.is-keyboard-open` sizing rules.
+
 ## v1.3.3 — 2026-12-26
 - **Disable Achievements & Relics Switch:** Added a master toggle in **Configure → General** to completely hide the Achievements/Relics panel, dock icon, timer XP/streak badges, living scene relics, and achievement toast popups (re-enabling restores all saved progress intact).
 

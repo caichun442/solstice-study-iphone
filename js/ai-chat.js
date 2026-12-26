@@ -68,10 +68,14 @@
 
   function getActiveModel() {
     const ai = Solstice.Storage.load().ai;
-    if (ai.model === 'custom' && ai.customModel && ai.customModel.trim()) {
-      return ai.customModel.trim();
+    const modelSel = document.getElementById('openrouter-model-select');
+    const customInp = document.getElementById('openrouter-custom-model');
+    const selected = (modelSel && modelSel.value) ? modelSel.value : (ai.model || 'google/gemini-2.5-flash');
+    const customVal = (customInp ? customInp.value : (ai.customModel || '')).trim();
+    if (selected === 'custom' && customVal) {
+      return customVal;
     }
-    return ai.model && ai.model !== 'custom' ? ai.model : 'google/gemini-2.5-flash';
+    return selected && selected !== 'custom' ? selected : 'google/gemini-2.5-flash';
   }
 
   function updateKeyStatusBadge() {
@@ -127,7 +131,10 @@
     let html = renderWelcomeCard();
     msgs.forEach(function (m) {
       const cls = m.role === 'user' ? 'is-user' : 'is-ai';
-      html += '<div class="chat-msg ' + cls + '">' + renderMarkdown(m.content) + '</div>';
+      const meta = (m.role === 'assistant' && m.model)
+        ? '<div class="chat-msg-meta"><span>' + Solstice.Workspace.escapeHtml(m.model) + '</span></div>'
+        : '';
+      html += '<div class="chat-msg ' + cls + '">' + meta + renderMarkdown(m.content) + '</div>';
     });
 
     box.innerHTML = html;
@@ -191,17 +198,25 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    const history = Solstice.Storage.load().ai.messages.slice(-14);
+    const history = Solstice.Storage.load().ai.messages.slice(-14).map(function (m) {
+      return { role: m.role, content: m.content };
+    });
+    const requestedModel = getActiveModel();
     const payload = {
-      model: getActiveModel(),
+      model: requestedModel,
       stream: true,
+      provider: { allow_fallbacks: false },
       messages: [{ role: 'system', content: buildSystemPrompt() }].concat(history)
     };
+
+    // Close settings drawer cleanly on send so messages stay fully visible on phones
+    toggleSettings(false);
 
     abortCtrl = new AbortController();
     setStreamingState(true);
 
     let fullReply = '';
+    let servedModel = requestedModel;
 
     fetch(OPENROUTER_ENDPOINT, {
       method: 'POST',
@@ -209,7 +224,7 @@
         'Content-Type': 'application/json',
         'Authorization': 'Bearer ' + apiKey,
         'HTTP-Referer': (global.location && global.location.origin && global.location.origin !== 'null') ? global.location.origin : 'https://solstice-study.local',
-        'X-Title': 'Solstice Study'
+        'X-Title': 'Focus Study Timer'
       },
       body: JSON.stringify(payload),
       signal: abortCtrl.signal
@@ -221,15 +236,16 @@
             const parsed = JSON.parse(errBody);
             if (parsed.error && parsed.error.message) detail = parsed.error.message;
           } catch (e) {}
-          throw new Error(detail);
+          throw new Error(detail + ' (requested model: ' + requestedModel + ')');
         });
       }
 
       if (!res.body || !res.body.getReader) {
         return res.json().then(function (data) {
+          if (data.model) servedModel = data.model;
           const msg = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
           fullReply = msg;
-          aiBubble.innerHTML = renderMarkdown(fullReply);
+          aiBubble.innerHTML = '<div class="chat-msg-meta"><span>' + Solstice.Workspace.escapeHtml(servedModel) + '</span></div>' + renderMarkdown(fullReply);
         });
       }
 
@@ -251,10 +267,11 @@
             if (!dataStr || dataStr === '[DONE]') continue;
             try {
               const parsed = JSON.parse(dataStr);
+              if (parsed.model) servedModel = parsed.model;
               const delta = parsed.choices && parsed.choices[0] && parsed.choices[0].delta;
               if (delta && delta.content) {
                 fullReply += delta.content;
-                aiBubble.innerHTML = renderMarkdown(fullReply);
+                aiBubble.innerHTML = '<div class="chat-msg-meta"><span>' + Solstice.Workspace.escapeHtml(servedModel) + '</span></div>' + renderMarkdown(fullReply);
                 if (box) box.scrollTop = box.scrollHeight;
               }
             } catch (e) {
@@ -269,7 +286,7 @@
     }).then(function () {
       if (fullReply.trim()) {
         Solstice.Storage.updateSection('ai', function (a) {
-          a.messages.push({ role: 'assistant', content: fullReply });
+          a.messages.push({ role: 'assistant', content: fullReply, model: servedModel });
           if (a.messages.length > 30) a.messages = a.messages.slice(-30);
         });
         global.dispatchEvent(new CustomEvent('solstice:ai-message'));
@@ -280,9 +297,9 @@
       if (err && err.name === 'AbortError') {
         if (fullReply.trim()) {
           Solstice.Storage.updateSection('ai', function (a) {
-            a.messages.push({ role: 'assistant', content: fullReply + '\n\n*(stopped)*' });
+            a.messages.push({ role: 'assistant', content: fullReply + '\n\n*(stopped)*', model: servedModel });
           });
-          aiBubble.innerHTML = renderMarkdown(fullReply + '\n\n*(stopped)*');
+          aiBubble.innerHTML = '<div class="chat-msg-meta"><span>' + Solstice.Workspace.escapeHtml(servedModel) + '</span></div>' + renderMarkdown(fullReply + '\n\n*(stopped)*');
         } else {
           aiBubble.remove();
         }
@@ -327,18 +344,41 @@
     const customInp = document.getElementById('openrouter-custom-model');
     const ctxCheck = document.getElementById('ai-share-context');
 
-    if (keyInp) keyInp.value = Solstice.Storage.getApiKey();
+    if (keyInp) {
+      keyInp.value = Solstice.Storage.getApiKey();
+      keyInp.addEventListener('change', function () {
+        Solstice.Storage.setApiKey(keyInp.value);
+        updateKeyStatusBadge();
+      });
+    }
     if (modelSel) {
       modelSel.value = aiState.model || 'google/gemini-2.5-flash';
       if (customInp) {
         customInp.value = aiState.customModel || '';
         customInp.classList.toggle('hidden', modelSel.value !== 'custom');
+        customInp.addEventListener('input', function () {
+          Solstice.Storage.updateSection('ai', function (a) {
+            a.model = 'custom';
+            a.customModel = customInp.value.trim();
+          });
+          if (!isStreaming) renderMessages();
+        });
       }
       modelSel.addEventListener('change', function () {
         if (customInp) customInp.classList.toggle('hidden', modelSel.value !== 'custom');
+        Solstice.Storage.updateSection('ai', function (a) {
+          a.model = modelSel.value;
+          if (customInp) a.customModel = customInp.value.trim();
+        });
+        if (!isStreaming) renderMessages();
       });
     }
-    if (ctxCheck) ctxCheck.checked = aiState.shareContext !== false;
+    if (ctxCheck) {
+      ctxCheck.checked = aiState.shareContext !== false;
+      ctxCheck.addEventListener('change', function () {
+        Solstice.Storage.updateSection('ai', function (a) { a.shareContext = ctxCheck.checked; });
+      });
+    }
 
     updateKeyStatusBadge();
     renderMessages();

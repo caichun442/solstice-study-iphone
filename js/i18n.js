@@ -134,6 +134,27 @@
 
   const CHANGELOG = [
     {
+      version: 'v1.3.5',
+      date: '2026-12-26',
+      tag: 'Bug Fix',
+      title: 'OpenRouter Custom Model Sync, Strict Routing & Mobile AI Drawer Polish',
+      items: [
+        'Auto-saved OpenRouter model selection & custom model ID immediately on input/change so unsaved edits never fall back to a previously selected model.',
+        'Disabled silent OpenRouter provider fallbacks (allow_fallbacks: false) and displayed the actual served model ID badge on every AI reply bubble.',
+        'Improved mobile AI Settings drawer scrolling, disabled spellcheck/autocorrect on the Custom Model ID input, auto-closed settings on send, and shortened the composer placeholder so it never clips on iPhone.'
+      ]
+    },
+    {
+      version: 'v1.3.4',
+      date: '2026-12-26',
+      tag: 'Bug Fix',
+      title: 'Mobile Bottom Dock Dynamic Alignment Fix',
+      items: [
+        'Fixed empty trailing gap in the mobile bottom dock when Relics or AI Chat is disabled by replacing the fixed 6-column grid with equal-width flexible columns (flex: 1 1 0).',
+        'Included Configure panel in iOS virtual keyboard height rules for cleaner mobile typing.'
+      ]
+    },
+    {
       version: 'v1.3.3',
       date: '2026-12-26',
       tag: 'Feature',

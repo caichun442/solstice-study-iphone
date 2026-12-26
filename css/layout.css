@@ -754,8 +754,9 @@ body.is-zen .world-hint-pill {
     left: max(10px, env(safe-area-inset-left));
     right: max(10px, env(safe-area-inset-right));
     transform: none;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
     gap: 2px;
     padding: 5px 5px;
     overflow: hidden;
@@ -763,6 +764,7 @@ body.is-zen .world-hint-pill {
   }
 
   .dock-btn {
+    flex: 1 1 0;
     flex-direction: column;
     justify-content: center;
     gap: 3px;
@@ -814,7 +816,8 @@ body.is-zen .world-hint-pill {
   body.is-keyboard-open .music-panel,
   body.is-keyboard-open .dict-panel,
   body.is-keyboard-open .achieve-panel,
-  body.is-keyboard-open .pet-panel {
+  body.is-keyboard-open .pet-panel,
+  body.is-keyboard-open .settings-panel {
     max-height: calc(var(--vvh, 100dvh) - max(8px, env(safe-area-inset-top)) - 64px) !important;
   }
 
@@ -822,7 +825,8 @@ body.is-zen .world-hint-pill {
   body.is-keyboard-open .dict-panel,
   body.is-keyboard-open .achieve-panel,
   body.is-keyboard-open .music-panel,
-  body.is-keyboard-open .pet-panel {
+  body.is-keyboard-open .pet-panel,
+  body.is-keyboard-open .settings-panel {
     height: calc(var(--vvh, 100dvh) - max(8px, env(safe-area-inset-top)) - 64px) !important;
   }
 
