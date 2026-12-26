@@ -90,6 +90,8 @@
     el.classList.add('is-open');
     bringToFront(el);
     clampPanelIntoViewport(el);
+    const tip = document.getElementById('world-tooltip');
+    if (tip) tip.classList.remove('is-visible');
     syncDockState();
     persistOpenPanels();
   }
@@ -404,23 +406,46 @@
   function initMobileViewportSync() {
     const root = document.documentElement;
     let isTextInputFocused = false;
+    let lastOrientation = global.innerWidth > global.innerHeight ? 'landscape' : 'portrait';
+    let stableFullHeight = Math.max(global.innerHeight || 0, root.clientHeight || 0);
+
+    function resetWindowScroll() {
+      if (global.scrollY !== 0 || global.scrollX !== 0) {
+        global.scrollTo(0, 0);
+      }
+      if (root.scrollTop !== 0) root.scrollTop = 0;
+      if (document.body.scrollTop !== 0) document.body.scrollTop = 0;
+    }
 
     function syncVisualViewport() {
-      const vv = global.visualViewport;
-      const vvh = vv ? Math.round(vv.height) : global.innerHeight;
-      const vvTop = vv ? Math.max(0, Math.round(vv.offsetTop)) : 0;
-      root.style.setProperty('--vvh', vvh + 'px');
-      root.style.setProperty('--vv-top', vvTop + 'px');
+      const orient = global.innerWidth > global.innerHeight ? 'landscape' : 'portrait';
+      const rawH = Math.max(global.innerHeight || 0, root.clientHeight || 0);
+      if (orient !== lastOrientation) {
+        lastOrientation = orient;
+        stableFullHeight = rawH;
+      } else if (!isTextInputFocused && rawH > stableFullHeight - 60) {
+        stableFullHeight = rawH;
+      }
 
-      const keyboardLikelyOpen = isMobileViewport() && (
-        (vv && global.innerHeight - vv.height > 120) ||
+      const vv = global.visualViewport;
+      const scale = vv ? (vv.scale || 1) : 1;
+      const isZoomed = scale > 1.03;
+
+      // Never mistake visual-viewport pinch zoom for an open virtual keyboard
+      const vvh = vv && !isZoomed ? Math.round(vv.height) : (root.clientHeight || global.innerHeight);
+      const vvTop = vv && !isZoomed ? Math.max(0, Math.round(vv.offsetTop)) : 0;
+
+      const keyboardLikelyOpen = isMobileViewport() && !isZoomed && (
+        (vv && stableFullHeight - vv.height > 140) ||
         isTextInputFocused
       );
+
+      root.style.setProperty('--vvh', vvh + 'px');
+      root.style.setProperty('--vv-top', keyboardLikelyOpen ? (vvTop + 'px') : '0px');
       document.body.classList.toggle('is-keyboard-open', !!keyboardLikelyOpen);
 
-      // Keep iOS Safari from leaving the document scrolled off-origin after keyboard closes
-      if (!keyboardLikelyOpen && (global.scrollY !== 0 || global.scrollX !== 0)) {
-        global.scrollTo(0, 0);
+      if (!keyboardLikelyOpen) {
+        resetWindowScroll();
       }
     }
 
@@ -428,7 +453,7 @@
       const t = e.target;
       if (!t) return;
       const tag = t.tagName;
-      if ((tag === 'INPUT' && t.type !== 'checkbox' && t.type !== 'range' && t.type !== 'file') || tag === 'TEXTAREA' || tag === 'SELECT') {
+      if ((tag === 'INPUT' && t.type !== 'checkbox' && t.type !== 'radio' && t.type !== 'range' && t.type !== 'file') || tag === 'TEXTAREA' || tag === 'SELECT') {
         isTextInputFocused = true;
         syncVisualViewport();
       }
@@ -436,7 +461,15 @@
 
     document.addEventListener('focusout', function () {
       isTextInputFocused = false;
-      setTimeout(syncVisualViewport, 120);
+      setTimeout(function () {
+        resetWindowScroll();
+        syncVisualViewport();
+      }, 60);
+      setTimeout(function () {
+        resetWindowScroll();
+        syncVisualViewport();
+        global.dispatchEvent(new Event('resize'));
+      }, 280);
     });
 
     if (global.visualViewport) {
@@ -445,7 +478,11 @@
     }
     global.addEventListener('resize', syncVisualViewport);
     global.addEventListener('orientationchange', function () {
-      setTimeout(syncVisualViewport, 180);
+      setTimeout(function () {
+        stableFullHeight = Math.max(global.innerHeight || 0, root.clientHeight || 0);
+        resetWindowScroll();
+        syncVisualViewport();
+      }, 180);
     });
     syncVisualViewport();
   }

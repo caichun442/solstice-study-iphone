@@ -191,13 +191,22 @@
 
   function resize() {
     if (!canvas) return;
+    const nextW = Math.max(1, document.documentElement.clientWidth || global.innerWidth);
+    const nextH = Math.max(1, document.documentElement.clientHeight || global.innerHeight);
+
+    const sameWidth = Math.abs(nextW - width) < 40;
+    const kbOpen = document.body.classList.contains('is-keyboard-open');
+    if (kbOpen && sameWidth && nextH < height && height > 200) {
+      return;
+    }
+
     dpr = Math.min(global.devicePixelRatio || 1, 2);
-    width = global.innerWidth;
-    height = global.innerHeight;
+    width = nextW;
+    height = nextH;
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
-    canvas.style.width = width + 'px';
-    canvas.style.height = height + 'px';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     pet.x = Math.max(48, Math.min(width - 48, pet.x));
     if (pet.y > getFloorY()) pet.y = getFloorY();

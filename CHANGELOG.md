@@ -2,6 +2,11 @@
 
 All notable updates and bug fixes to Focus (formerly Solstice Study) are documented here.
 
+## v1.3.7 — 2026-12-26 (Bug Fix)
+- **iOS Anti-Zoom Lock:** Updated `<meta name="viewport">` with `minimum-scale=1.0, maximum-scale=1.0, user-scalable=no`, enforced `font-size: 16px !important` on **all** text/number/password/search/url inputs, textareas, and selects on iOS/mobile, enabled `touch-action: manipulation` to kill double-tap zoom, and added gesture/multi-touch/Ctrl+wheel/zoom-hotkey guards.
+- **Fixed Floating / Half-Height Background Canvas:** Locked `html, body` with `position: fixed; inset: 0` on mobile, switched `#world-canvas` and `#pet-canvas` to `inset: 0; width: 100%; height: 100%`, prevented transient keyboard height shrinkage from freezing the canvases, added `visualViewport.scale` checks so zoomed viewports aren't mistaken for an open keyboard, and snapped scroll back to `(0, 0)` after dismissing the keyboard.
+- **Touch Tooltip Fix:** Hid hover-only `#world-tooltip` hints on touch devices and when opening panels so world labels never stay stuck over UI panels on iPhone.
+
 ## v1.3.6 — 2026-12-26 (PC Feature)
 - **Native Windows PC Fullscreen Mode:** Added true borderless Win32 fullscreen support to `SolsticeStudy.exe` (`fullscreen_windows.go`), covering the entire active monitor including the taskbar and cleanly restoring the previous window bounds or maximized state on exit.
 - **Fullscreen Button, Shortcuts & Configure Switches:** Added a Fullscreen toggle icon in the desktop top bar, `F11` / `Alt+Enter` / `Escape` keyboard shortcuts (with Web Fullscreen API fallback in desktop browsers), and **Fullscreen Mode** + **Start in Fullscreen (PC)** switches in **Configure → General**.

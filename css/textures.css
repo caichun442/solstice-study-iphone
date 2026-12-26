@@ -293,6 +293,12 @@ html[data-polarity="light"] .glass-panel::before {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 45%);
     opacity: 0.5;
   }
+  /* Guarantee iOS Safari never auto-zooms when focusing any input, select, or textarea */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
 }
 
 @media (max-width: 900px), (hover: none) and (pointer: coarse) {
@@ -307,7 +313,10 @@ html[data-polarity="light"] .glass-panel::before {
     opacity: 0.45;
   }
 
-  /* Prevent iOS Safari forced page-zoom when focusing inputs */
+  /* Prevent iOS/Android forced page-zoom when focusing ANY form field */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  textarea,
+  select,
   .glass-input,
   .glass-select,
   .ai-textarea,

@@ -54,13 +54,25 @@
 
   function resize() {
     if (!canvas) return;
+    const nextW = Math.max(1, document.documentElement.clientWidth || global.innerWidth);
+    const nextH = Math.max(1, document.documentElement.clientHeight || global.innerHeight);
+
+    // Ignore transient vertical shrink caused by mobile soft keyboard so the
+    // background canvas never freezes at half-height while typing.
+    const sameWidth = Math.abs(nextW - width) < 40;
+    const kbOpen = document.body.classList.contains('is-keyboard-open');
+    if (kbOpen && sameWidth && nextH < height && height > 200) {
+      return;
+    }
+
     dpr = Math.min(global.devicePixelRatio || 1, 2);
-    width = global.innerWidth;
-    height = global.innerHeight;
+    width = nextW;
+    height = nextH;
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
-    canvas.style.width = width + 'px';
-    canvas.style.height = height + 'px';
+    // Keep CSS dimensions strictly locked to inset:0; 100% (never shrink inline height)
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (particles) particles.resize(width, height);
   }
@@ -222,7 +234,7 @@
       pointerNormX = (e.clientX / Math.max(1, width) - 0.5) * 2;
       pointerNormY = (e.clientY / Math.max(1, height) - 0.5) * 2;
 
-      if (e.target === canvas) {
+      if (e.target === canvas && e.pointerType !== 'touch') {
         updateTooltip(e.clientX, e.clientY);
       } else if (tooltipEl) {
         tooltipEl.classList.remove('is-visible');
@@ -236,6 +248,13 @@
         particles.injectBreeze(e.clientX, e.clientY, dx, dy);
         lastDragX = e.clientX;
         lastDragY = e.clientY;
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', function (e) {
+      if (e.target !== canvas && tooltipEl) {
+        tooltipEl.classList.remove('is-visible');
+        hoveredProp = null;
       }
     }, { passive: true });
 

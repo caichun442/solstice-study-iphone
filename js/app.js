@@ -60,6 +60,41 @@
     });
   }
 
+  function bindAntiZoomGuards() {
+    // Block iOS Safari pinch-to-zoom WebKit gesture events
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (evName) {
+      document.addEventListener(evName, function (e) {
+        e.preventDefault();
+      }, { passive: false });
+    });
+
+    // Block multi-finger pinch zoom while keeping single-finger scrolling intact
+    function preventPinch(e) {
+      if (e.touches && e.touches.length > 1 && e.cancelable) {
+        e.preventDefault();
+      }
+    }
+    document.addEventListener('touchstart', preventPinch, { passive: false });
+    document.addEventListener('touchmove', preventPinch, { passive: false });
+
+    // Block desktop trackpad pinch / Ctrl+wheel zoom
+    document.addEventListener('wheel', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.cancelable) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    // Block browser zoom hotkeys (Ctrl/Cmd + +, -, =, 0) inside the app
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+        const k = e.key;
+        if (k === '+' || k === '-' || k === '=' || k === '0') {
+          e.preventDefault();
+        }
+      }
+    });
+  }
+
   function boot() {
     Solstice.ThemeEngine.init();
     Solstice.WorldEngine.init();
@@ -71,6 +106,7 @@
     Solstice.Workspace.init();
     if (Solstice.Pet) Solstice.Pet.init();
     if (Solstice.Settings) Solstice.Settings.init();
+    bindAntiZoomGuards();
     bindShortcuts();
 
     if ('serviceWorker' in navigator && (global.location.protocol === 'https:' || global.location.hostname === 'localhost')) {

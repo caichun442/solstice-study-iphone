@@ -134,6 +134,17 @@
 
   const CHANGELOG = [
     {
+      version: 'v1.3.7',
+      date: '2026-12-26',
+      tag: 'Bug Fix',
+      title: 'iOS Anti-Zoom Lock, Fixed Background Canvas & Touch Tooltip Fix',
+      items: [
+        'Locked viewport scaling (minimum-scale=1, maximum-scale=1, user-scalable=no), enforced 16px+ font-size across every input/select/textarea on iOS/mobile, added touch-action: manipulation, and blocked pinch gestures (gesturestart/change/end, multi-touch pinch, Ctrl+wheel, and Ctrl/Cmd +/-/0).',
+        'Fixed the background canvas getting stuck floating or half-height after typing on iPhone by pinning html/body on mobile, switching canvases to inset:0 100%, ignoring keyboard-shrunk viewport heights during resize, and ignoring pinch-zoom scale inside visualViewport keyboard detection.',
+        'Hid desktop hover world tooltips (e.g., Companion Cat) on touch devices and when opening panels so they never float over mobile UI.'
+      ]
+    },
+    {
       version: 'v1.3.6',
       date: '2026-12-26',
       tag: 'PC Feature',
